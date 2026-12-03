@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loterías LAE — Panel de Sorteos y Predicción</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'success': '#1B6A52',
+        'warning': '#B45309',
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C45',
+        'light-on-tertiary-container': '#88D2B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251819',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EDD4D5',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FFE9EA',
+        'light-surface-container-high': '#FCE2E3',
+        'light-surface-container-highest': '#F6DDDE',
+        'light-on-surface': '#251819',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#3C2C2E',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005C45',
+        'dark-on-tertiary-container': '#88D2B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1011',
+        'dark-on-background': '#F6DDDE',
+        'dark-surface': '#1D1011',
+        'dark-surface-dim': '#1D1011',
+        'dark-surface-bright': '#453536',
+        'dark-surface-container-lowest': '#170B0C',
+        'dark-surface-container-low': '#251819',
+        'dark-surface-container': '#2A1C1D',
+        'dark-surface-container-high': '#352627',
+        'dark-surface-container-highest': '#413132',
+        'dark-on-surface': '#F6DDDE',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#F6DDDE',
+        'dark-inverse-on-surface': '#3C2C2E',
+        'dark-inverse-primary': '#B32446',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-ball': ['15px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Loterías LAE</h1>
+            <p id="header-date" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Hoy</p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="btn-github-info" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-sm">GitHub Pages</span>
+        </button>
+      </div>
+
+      <!-- Weekday Filter Strip -->
+      <nav id="day-chips-nav" aria-label="Filtrar por día de sorteo" class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button data-day="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Todos (5)</span>
+        </button>
+        <button id="chip-hoy" data-day="jue" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">Hoy</span>
+        </button>
+        <button data-day="lun" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Lun</span></button>
+        <button data-day="mar" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Mar</span></button>
+        <button data-day="mie" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Mié</span></button>
+        <button data-day="jue" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Jue</span></button>
+        <button data-day="vie" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Vie</span></button>
+        <button data-day="sab" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Sáb</span></button>
+        <button data-day="dom" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"><span data-design-text-token="label-md">Dom</span></button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Configurable Predictor Hero Card -->
+      <section aria-labelledby="predictor-heading">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 id="predictor-heading" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                Predicción estadística
+              </h2>
+              <p id="mode-description" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Combina frecuencia histórica y ausencias recientes por día de sorteo.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              12.480 sorteos
+            </span>
+          </header>
+
+          <!-- Prediction Mode Selector -->
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Criterio de predicción" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+              <button role="tab" id="tab-balanced" data-mode="balanced" aria-selected="true" tabindex="0" type="button" class="mode-tab px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Equilibrado</span>
+              </button>
+              <button role="tab" id="tab-hot" data-mode="hot" aria-selected="false" tabindex="-1" type="button" class="mode-tab px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+                <span data-design-text-token="label-md">Calientes</span>
+              </button>
+              <button role="tab" id="tab-cold" data-mode="cold" aria-selected="false" tabindex="-1" type="button" class="mode-tab px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+                <span data-design-text-token="label-md">Atrasados</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-generate-all" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">casino</span>
+            <span data-design-text-token="label-lg">Generar apuesta para hoy</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Section Heading -->
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <h2 id="list-heading" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Los 5 sorteos oficiales
+        </h2>
+        <span id="day-context-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Todos los días
+        </span>
+      </div>
+
+      <!-- 5 Lottery Cards Container -->
+      <section id="lotteries-list" aria-label="Sorteos y números probables" class="flex flex-col gap-gutter-md">
+        <!-- Populated dynamically by inline script -->
+      </section>
+
+    </main>
+
+    <!-- GitHub Pages Info Modal -->
+    <div id="github-modal" class="hidden fixed inset-0 z-30 bg-light-on-surface/40 flex items-end justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="github-modal-title">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="github-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            Publicación en GitHub Pages
+          </h3>
+          <button id="btn-close-modal" type="button" aria-label="Cerrar" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Esta versión web sustituye las macros VBA de <span class="font-mono text-mono-sm text-light-on-surface">loterias.xls</span> por JavaScript estático 100% compatible con GitHub Pages.
+        </p>
+        <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Actualización automática sin Excel</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Un flujo de GitHub Actions puede actualizar el archivo <span class="font-mono text-mono-sm">datos-sorteos.json</span> tras cada sorteo oficial de LAE.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const WEEKDAY_KEYS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+      const WEEKDAY_SHORT = {
+        dom: 'Dom',
+        lun: 'Lun',
+        mar: 'Mar',
+        mie: 'Mié',
+        jue: 'Jue',
+        vie: 'Vie',
+        sab: 'Sáb'
+      };
+      const DAY_NAMES = {
+        all: 'Todos los días',
+        lun: 'Lunes',
+        mar: 'Martes',
+        mie: 'Miércoles',
+        jue: 'Jueves',
+        vie: 'Viernes',
+        sab: 'Sábado',
+        dom: 'Domingo'
+      };
+
+      const now = new Date();
+      const todayKey = WEEKDAY_KEYS[now.getDay()];
+      const todayShort = WEEKDAY_SHORT[todayKey];
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+
+      DAY_NAMES[todayKey] = DAY_NAMES[todayKey] + ' (Hoy)';
+
+      const headerDateEl = document.getElementById('header-date');
+      if (headerDateEl) {
+        headerDateEl.textContent = `${todayShort}, ${dd}/${mm}/${yyyy}`;
+      }
+
+      const chipHoy = document.getElementById('chip-hoy');
+      if (chipHoy) {
+        chipHoy.dataset.day = todayKey;
+        const labelEl = chipHoy.querySelector('[data-design-text-token="label-md"]');
+        if (labelEl) labelEl.textContent = `Hoy · ${todayShort}`;
+      }
+      document.querySelectorAll(`.day-chip[data-day="${todayKey}"]:not(#chip-hoy)`).forEach((el) => {
+        el.classList.add('hidden');
+      });
+
+      const MODE_COPY = {
+        balanced: 'Combina frecuencia histórica y ausencias recientes por día de sorteo.',
+        hot: 'Prioriza los números con mayor número de apariciones en ese día.',
+        cold: 'Criterio clásico del Excel: prioriza los números más atrasados (menos apariciones).'
+      };
+
+      const LOTTERIES = [
+        {
+          id: 'primitiva',
+          name: 'La Primitiva',
+          schedule: 'Lun · Jue · Sáb · 21:30',
+          days: ['lun', 'jue', 'sab'],
+          mainCount: 6,
+          mainMax: 49,
+          extraLabel: 'R',
+          extraName: 'Reintegro',
+          extraMax: 9,
+          extraMin: 0,
+          badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container',
+          totalDraws: 3842,
+          hotPool: [3, 14, 21, 27, 33, 38, 41, 45, 47, 11],
+          coldPool: [2, 8, 16, 19, 24, 30, 35, 42, 46, 49],
+          balancedPool: [3, 11, 16, 21, 27, 30, 38, 42, 45, 47],
+          topStats: [
+            { num: '38', hits: 486, freq: '12,6%', absence: '2 sort.' },
+            { num: '21', hits: 479, freq: '12,5%', absence: '4 sort.' },
+            { num: '16', hits: 392, freq: '10,2%', absence: '19 sort.' }
+          ]
+        },
+        {
+          id: 'bonoloto',
+          name: 'Bonoloto',
+          schedule: 'Lun a Dom (Cada día) · 21:30',
+          days: ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'],
+          mainCount: 6,
+          mainMax: 49,
+          extraLabel: 'R',
+          extraName: 'Reintegro',
+          extraMax: 9,
+          extraMin: 0,
+          badgeClass: 'bg-light-primary text-light-on-primary',
+          totalDraws: 5120,
+          hotPool: [7, 10, 15, 23, 28, 34, 39, 44, 48, 12],
+          coldPool: [4, 9, 13, 18, 25, 31, 36, 40, 43, 49],
+          balancedPool: [7, 13, 15, 23, 25, 34, 39, 40, 44, 48],
+          topStats: [
+            { num: '10', hits: 648, freq: '12,7%', absence: '1 sort.' },
+            { num: '34', hits: 639, freq: '12,5%', absence: '3 sort.' },
+            { num: '18', hits: 541, freq: '10,6%', absence: '16 sort.' }
+          ]
+        },
+        {
+          id: 'euromillones',
+          name: 'Euromillones',
+          schedule: 'Mar · Vie · 21:00',
+          days: ['mar', 'vie'],
+          mainCount: 5,
+          mainMax: 50,
+          extraCount: 2,
+          extraLabel: '★',
+          extraName: 'Estrellas',
+          extraMax: 12,
+          extraMin: 1,
+          badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
+          totalDraws: 1794,
+          hotPool: [5, 17, 20, 23, 27, 35, 42, 44, 50, 19],
+          coldPool: [1, 6, 11, 14, 22, 29, 33, 39, 46, 48],
+          balancedPool: [5, 14, 17, 23, 27, 29, 35, 42, 46, 50],
+          hotExtra: [2, 3, 8, 11],
+          coldExtra: [1, 4, 7, 12],
+          balancedExtra: [2, 4, 8, 11],
+          topStats: [
+            { num: '23', hits: 204, freq: '11,4%', absence: '3 sort.' },
+            { num: '44', hits: 199, freq: '11,1%', absence: '5 sort.' },
+            { num: '14', hits: 148, freq: '8,2%', absence: '21 sort.' }
+          ]
+        },
+        {
+          id: 'gordo',
+          name: 'El Gordo de la Primitiva',
+          schedule: 'Dom · 21:30',
+          days: ['dom'],
+          mainCount: 5,
+          mainMax: 54,
+          extraLabel: 'C',
+          extraName: 'Clave',
+          extraMax: 9,
+          extraMin: 0,
+          badgeClass: 'bg-light-primary-container text-light-on-primary-container',
+          totalDraws: 1124,
+          hotPool: [4, 12, 18, 26, 31, 37, 43, 49, 52, 9],
+          coldPool: [3, 7, 15, 21, 28, 34, 40, 45, 51, 54],
+          balancedPool: [4, 12, 15, 26, 28, 31, 37, 45, 49, 52],
+          topStats: [
+            { num: '18', hits: 129, freq: '11,5%', absence: '2 sort.' },
+            { num: '31', hits: 124, freq: '11,0%', absence: '4 sort.' },
+            { num: '21', hits: 86, freq: '7,6%', absence: '18 sort.' }
+          ]
+        },
+        {
+          id: 'eurodreams',
+          name: 'EuroDreams',
+          schedule: 'Lun · Jue · 21:00',
+          days: ['lun', 'jue'],
+          mainCount: 6,
+          mainMax: 40,
+          extraLabel: 'S',
+          extraName: 'Sueño',
+          extraMax: 5,
+          extraMin: 1,
+          badgeClass: 'bg-light-surface-container-high text-light-primary',
+          totalDraws: 600,
+          hotPool: [2, 9, 13, 19, 22, 26, 30, 34, 38, 15],
+          coldPool: [1, 5, 10, 16, 20, 24, 29, 33, 37, 40],
+          balancedPool: [2, 9, 16, 19, 24, 26, 30, 33, 38, 40],
+          topStats: [
+            { num: '19', hits: 102, freq: '17,0%', absence: '1 sort.' },
+            { num: '26', hits: 98, freq: '16,3%', absence: '3 sort.' },
+            { num: '16', hits: 71, freq: '11,8%', absence: '12 sort.' }
+          ]
+        }
+      ];
+
+      let currentDay = 'all';
+      let currentMode = 'balanced';
+      let currentPicks = {};
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function pickNumbers(lottery, mode, daySeed) {
+        const pool = mode === 'hot' ? lottery.hotPool : mode === 'cold' ? lottery.coldPool : lottery.balancedPool;
+        const shuffled = [...pool].sort((a, b) => {
+          const scoreA = Math.sin(a * 17 + daySeed.length * 31 + Math.random() * 10);
+          const scoreB = Math.sin(b * 17 + daySeed.length * 31 + Math.random() * 10);
+          return scoreA - scoreB;
+        });
+        const main = shuffled.slice(0, lottery.mainCount).sort((a, b) => a - b);
+
+        let extras = [];
+        if (lottery.extraCount === 2) {
+          const ePool = mode === 'hot' ? lottery.hotExtra : mode === 'cold' ? lottery.coldExtra : lottery.balancedExtra;
+          extras = [...ePool].sort(() => Math.random() - 0.5).slice(0, 2).sort((a, b) => a - b);
+        } else {
+          const span = lottery.extraMax - lottery.extraMin + 1;
+          extras = [lottery.extraMin + Math.floor(Math.random() * span)];
+        }
+        return { main, extras };
+      }
+
+      function regenerateAll() {
+        LOTTERIES.forEach((lot) => {
+          currentPicks[lot.id] = pickNumbers(lot, currentMode, currentDay);
+        });
+        renderLotteries();
+      }
+
+      function renderLotteries() {
+        const container = document.getElementById('lotteries-list');
+        const filtered = currentDay === 'all'
+          ? LOTTERIES
+          : LOTTERIES.filter((l) => l.days.includes(currentDay));
+
+        document.getElementById('day-context-label').textContent =
+          filtered.length + (filtered.length === 1 ? ' sorteo' : ' sorteos') + ' · ' + DAY_NAMES[currentDay];
+
+        container.innerHTML = filtered.map((lot) => {
+          const pick = currentPicks[lot.id] || pickNumbers(lot, currentMode, currentDay);
+          currentPicks[lot.id] = pick;
+          const isToday = lot.days.includes(todayKey);
+
+          const mainBallsHtml = pick.main.map((n) => `
+            <span class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-ball tabular-nums inline-flex items-center justify-center" data-design-text-token="mono-ball">
+              ${pad2(n)}
+            </span>
+          `).join('');
+
+          const extraBallsHtml = pick.extras.map((n) => `
+            <span class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-ball tabular-nums inline-flex items-center justify-center" title="${lot.extraName}" data-design-text-token="mono-ball">
+              ${lot.extraCount === 2 ? pad2(n) : n}
+            </span>
+          `).join('');
+
+          const statsRowsHtml = lot.topStats.map((st) => `
+            <div class="grid grid-cols-4 items-center py-gutter-xs border-b border-light-outline-variant last:border-b-0 font-mono text-mono-sm tabular-nums">
+              <span class="font-bold text-light-primary">${st.num}</span>
+              <span class="text-light-on-surface">${st.hits}</span>
+              <span class="text-light-on-surface-variant">${st.freq}</span>
+              <span class="text-right text-light-on-surface-variant">${st.absence}</span>
+            </div>
+          `).join('');
+
+          const comboText = `${lot.name}: ${pick.main.map(pad2).join('-')} (${lot.extraName}: ${pick.extras.join('-')})`;
+
+          return `
+            <!-- COMPONENT: card-action -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">${lot.name}</h3>
+                    ${isToday ? `<span class="px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Hoy</span>` : ''}
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${lot.schedule}</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full ${lot.badgeClass} font-label text-label-sm" data-design-text-token="label-sm">
+                  ${lot.extraLabel}: ${lot.extraName}
+                </span>
+              </header>
+
+              <!-- Probable Numbers Row -->
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                ${mainBallsHtml}
+                <span class="mx-gutter-xs text-light-on-surface-variant font-mono text-mono-sm">+</span>
+                ${extraBallsHtml}
+              </div>
+
+              <!-- Expandable Excel-style Stats -->
+              <div id="stats-${lot.id}" class="hidden bg-light-surface-container-low rounded p-gutter-md border border-light-outline-variant flex-col gap-gutter-xs">
+                <div class="grid grid-cols-4 font-label text-label-sm text-light-on-surface-variant pb-gutter-xs border-b border-light-outline-variant">
+                  <span>Nº</span>
+                  <span>Aparic.</span>
+                  <span>Frec.</span>
+                  <span class="text-right">Ausenc.</span>
+                </div>
+                ${statsRowsHtml}
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <button
+                  type="button"
+                  data-toggle-stats="${lot.id}"
+                  class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-light-primary-container transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+                  <span data-design-text-token="label-md">Ver estadística</span>
+                </button>
+
+                <div class="flex items-center gap-gutter-xs">
+                  <button
+                    type="button"
+                    data-refresh-lot="${lot.id}"
+                    aria-label="Recalcular ${lot.name}"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-copy-combo="${comboText}"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md">Copiar</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Day filter clicks
+      document.querySelectorAll('.day-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentDay = btn.dataset.day;
+          document.querySelectorAll('.day-chip').forEach((b) => {
+            if (b.classList.contains('hidden')) return;
+            const active = b.dataset.day === currentDay;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'day-chip shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          regenerateAll();
+        });
+      });
+
+      // Mode tab clicks
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentMode = tab.dataset.mode;
+          document.getElementById('mode-description').textContent = MODE_COPY[currentMode];
+          document.querySelectorAll('.mode-tab').forEach((t) => {
+            const active = t.dataset.mode === currentMode;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+            t.className = active
+              ? 'mode-tab px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change'
+              : 'mode-tab px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+          });
+          regenerateAll();
+        });
+      });
+
+      // Generate all button
+      document.getElementById('btn-generate-all').addEventListener('click', regenerateAll);
+
+      // Delegated events inside lotteries list
+      document.getElementById('lotteries-list').addEventListener('click', (e) => {
+        const statsBtn = e.target.closest('[data-toggle-stats]');
+        if (statsBtn) {
+          const panel = document.getElementById('stats-' + statsBtn.dataset.toggleStats);
+          if (panel) {
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
+          }
+          return;
+        }
+        const refreshBtn = e.target.closest('[data-refresh-lot]');
+        if (refreshBtn) {
+          const lot = LOTTERIES.find((l) => l.id === refreshBtn.dataset.refreshLot);
+          if (lot) {
+            currentPicks[lot.id] = pickNumbers(lot, currentMode, currentDay);
+            renderLotteries();
+          }
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-combo]');
+        if (copyBtn) {
+          const text = copyBtn.dataset.copyCombo;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const labelSpan = copyBtn.querySelector('[data-design-text-token="label-md"]');
+          if (labelSpan) {
+            labelSpan.textContent = '¡Copiada!';
+            setTimeout(() => { labelSpan.textContent = 'Copiar'; }, 1200);
+          }
+        }
+      });
+
+      // GitHub modal
+      const modal = document.getElementById('github-modal');
+      document.getElementById('btn-github-info').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+
+      // Initial render
+      regenerateAll();
+    })();
+  </script>
+
+
+</body></html>
