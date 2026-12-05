@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiPDF Pro — Herramientas PDF en tu navegador</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'blue-glass': '#DBEAFE',
+            'blue-glass-border': '#93C5FD',
+            'on-blue-glass': '#0F172A',
+            'tab-compress': '#CCFBF1',
+            'on-tab-compress': '#115E59',
+            'tab-images': '#D1FAE5',
+            'on-tab-images': '#065F46',
+            'tab-merge': '#7C3AED',
+            'on-tab-merge': '#FFFFFF',
+            'tab-folder': '#FEF3C7',
+            'on-tab-folder': '#92400E',
+            'tab-rename': '#FFE4E6',
+            'on-tab-rename': '#9F1239',
+            'tab-eml': '#CFFAFE',
+            'on-tab-eml': '#155E75',
+            'tab-csv': '#E0E7FF',
+            'on-tab-csv': '#3730A3',
+            'tab-ppt': '#E0F2FE',
+            'on-tab-ppt': '#075985',
+            'tab-sign': '#ECFCCB',
+            'on-tab-sign': '#3F6212',
+            'tab-excel': '#DCFCE7',
+            'on-tab-excel': '#166534',
+            'tab-mp3': '#FCE7F3',
+            'on-tab-mp3': '#9D174D',
+            'light-primary': '#006B2C',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#00873A',
+            'light-on-primary-container': '#F7FFF2',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#E9FFED',
+            'light-on-background': '#0B2014',
+            'light-surface': '#E9FFED',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#E1FAE6',
+            'light-surface-container': '#DBF4E0',
+            'light-surface-container-high': '#D6EEDB',
+            'light-on-surface': '#0B2014',
+            'light-on-surface-variant': '#3E4A3D',
+            'light-outline': '#6E7B6C',
+            'light-outline-variant': '#BDCABA',
+            'light-inverse-surface': '#203528',
+            'light-inverse-on-surface': '#DEF7E3',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+          },
+          fontFamily: {
+            'display': ['"Mulish"', 'sans-serif'],
+            'headline': ['"Mulish"', 'sans-serif'],
+            'title': ['"Radio Canada Big"', 'sans-serif'],
+            'body': ['"Radio Canada Big"', 'sans-serif'],
+            'label': ['"Radio Canada Big"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .glass-canvas {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(28, 166, 77, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(98, 223, 125, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(122, 145, 128, 0.16) 0%, transparent 50%);
+    }
+    .thumb-card { transition: transform 150ms ease-out, box-shadow 150ms ease-out, opacity 150ms ease-out; }
+    .thumb-card.dragging { opacity: 0.45; transform: scale(0.96); }
+    .thumb-card.drag-over { box-shadow: 0 0 0 2px #006B2C; transform: translateY(-2px); }
+    .file-input { opacity: 0; width: 0; height: 0; position: absolute; pointer-events: none; }
+    /* Dashboard de ejemplo */
+    .dx{background:linear-gradient(160deg,#0f172a,#111c33);border-radius:28px;padding:20px;color:#e5e7eb;display:grid;gap:16px}
+    .dx-card{background:#1e293b;border:1px solid rgba(148,163,184,.15);border-radius:20px;padding:18px;min-width:0}
+    .dx-hero{background:linear-gradient(135deg,#6d28d9,#4f46e5 45%,#0891b2);color:#fff;border:none}
+    .dx-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px}
+    .dx-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .dx-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:900px){.dx-top{grid-template-columns:1fr 1fr}.dx-hero{grid-column:1/-1}.dx-kpis{grid-template-columns:1fr 1fr}.dx-charts{grid-template-columns:1fr}}
+    .dx-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-family:'Red Hat Mono',monospace;background:rgba(255,255,255,.18)}
+    .dx-sub{font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:#cbd5e1;font-weight:600}
+    .dx-big{font-family:'Mulish',sans-serif;font-weight:800;font-size:40px;line-height:1.1;margin:6px 0 14px}
+    .dx-mini{display:flex;gap:28px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;flex-wrap:wrap}
+    .dx-mini small{display:block;color:#dbeafe;font-size:13px}.dx-mini b{font-size:17px}
+    .dx-ring{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+    .dx-ring b{font-size:15px}.dx-ring span{font-size:12px;color:#94a3b8}
+    .dx-kv{font-family:'Mulish',sans-serif;font-weight:800;font-size:26px;margin:8px 0}
+    .dx-badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(52,211,153,.16);color:#6ee7b7}
+    .dx-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .dx-h{font-size:18px;font-weight:600;color:#f1f5f9}
+    .dx-tag{font-family:'Red Hat Mono',monospace;font-size:12px;padding:3px 12px;border-radius:8px;background:rgba(34,211,238,.15);color:#67e8f9}
+    .dx-legend{display:flex;justify-content:center;gap:20px;font-size:14px;color:#cbd5e1;margin-top:6px;flex-wrap:wrap}
+    .dx-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background font-body glass-canvas flex flex-col items-center p-gutter-md md:p-gutter-lg gap-gutter-lg">
+
+  <!-- Barra superior -->
+  <header class="w-full max-w-5xl rounded-xl bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-surface-container-lowest px-gutter-md py-gutter-sm shadow-sm flex flex-col gap-gutter-sm">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <button type="button" id="brandPortadaBtn" class="flex items-center gap-gutter-sm text-left hover:opacity-85 transition-opacity">
+        <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+        </div>
+        <span class="font-headline text-headline-md text-light-on-surface">ServiPDF Pro</span>
+      </button>
+      <button type="button" id="togglePortadaBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-90 shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+        <span id="togglePortadaLabel">Inicio (12 herramientas)</span>
+      </button>
+    </div>
+
+    <div role="note" class="rounded-lg border-2 border-dotted border-light-primary bg-light-surface-container-low/80 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+      <div class="flex flex-col">
+        <p class="font-title text-title-md text-light-on-surface">Soluciones avanzadas para documentos PDF en tu navegador</p>
+        <p class="font-title text-title-md text-light-primary">Sin subidas a servidores, 100% privado, tus ficheros se quedan en tu navegador</p>
+      </div>
+    </div>
+
+    <nav aria-label="Herramientas PDF" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-light-outline-variant/40">
+      <button type="button" data-tool="compress" class="tool-tab px-2.5 py-1 rounded-full bg-tab-compress text-on-tab-compress font-label text-label-sm hover:opacity-85">Comprimir PDF</button>
+      <button type="button" data-tool="images" class="tool-tab px-2.5 py-1 rounded-full bg-tab-images text-on-tab-images font-label text-label-sm hover:opacity-85">Fotos a PDF</button>
+      <button type="button" data-tool="merge" class="tool-tab px-2.5 py-1 rounded-full bg-tab-merge text-on-tab-merge font-label text-label-sm hover:opacity-85">Unir formatos</button>
+      <button type="button" data-tool="folder" class="tool-tab px-2.5 py-1 rounded-full bg-tab-folder text-on-tab-folder font-label text-label-sm hover:opacity-85">Carpeta a PDF</button>
+      <button type="button" data-tool="rename" class="tool-tab px-2.5 py-1 rounded-full bg-tab-rename text-on-tab-rename font-label text-label-sm hover:opacity-85">Renombrar</button>
+      <button type="button" data-tool="eml" class="tool-tab px-2.5 py-1 rounded-full bg-tab-eml text-on-tab-eml font-label text-label-sm hover:opacity-85">.eml a Excel</button>
+      <button type="button" data-tool="csv" class="tool-tab px-2.5 py-1 rounded-full bg-tab-csv text-on-tab-csv font-label text-label-sm hover:opacity-85">CSVs a PDF</button>
+      <button type="button" data-tool="ppt" class="tool-tab px-2.5 py-1 rounded-full bg-tab-ppt text-on-tab-ppt font-label text-label-sm hover:opacity-85">PDF a PowerPoint</button>
+      <button type="button" data-tool="sign" class="tool-tab px-2.5 py-1 rounded-full bg-tab-sign text-on-tab-sign font-label text-label-sm hover:opacity-85">Firma visual</button>
+      <button type="button" data-tool="exceldash" class="tool-tab px-2.5 py-1 rounded-full bg-tab-excel text-on-tab-excel font-label text-label-sm hover:opacity-85">Dashboard Excel</button>
+      <button type="button" data-tool="mp3" class="tool-tab px-2.5 py-1 rounded-full bg-tab-mp3 text-on-tab-mp3 font-label text-label-sm hover:opacity-85">PDF a MP3</button>
+      <button type="button" data-tool="mp3merge" class="tool-tab px-2.5 py-1 rounded-full bg-tab-eml text-on-tab-eml font-label text-label-sm hover:opacity-85">13. Unir MP3</button>
+    </nav>
+  </header>
+
+  <!-- PRIMERA PÁGINA: PORTADA CON LAS 11 FUNCIONES -->
+  <section id="portadaView" class="w-full max-w-5xl rounded-xl bg-light-surface-container-lowest/90 backdrop-blur-xl border border-light-outline-variant/70 p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface">Elige una herramienta (12 funciones)</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Haz clic en cualquier tarjeta para empezar a trabajar directamente en tu navegador</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+      <button type="button" data-tool="compress" class="text-left rounded-lg bg-tab-compress text-on-tab-compress p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">compress</span>1. Comprimir PDF</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Reduce el peso del PDF optimizando sus páginas.</p>
+      </button>
+      <button type="button" data-tool="images" class="text-left rounded-lg bg-tab-images text-on-tab-images p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">imagesmode</span>2. Fotos a PDF</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Une imágenes JPG, PNG o WebP en un solo PDF.</p>
+      </button>
+      <button type="button" data-tool="merge" class="text-left rounded-lg bg-tab-merge text-on-tab-merge p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">merge_type</span>3. Unir formatos</div>
+        <p class="font-body text-body-md mt-1 opacity-90">PDF, imágenes, texto y Word ordenables con vista previa.</p>
+      </button>
+      <button type="button" data-tool="folder" class="text-left rounded-lg bg-tab-folder text-on-tab-folder p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">folder_open</span>4. Carpeta a PDF unificado</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Cabecera con nombre de archivo y numeración automática.</p>
+      </button>
+      <button type="button" data-tool="rename" class="text-left rounded-lg bg-tab-rename text-on-tab-rename p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">auto_fix_high</span>5. Renombrar con regex</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Renombrado masivo de archivos descargable en ZIP.</p>
+      </button>
+      <button type="button" data-tool="eml" class="text-left rounded-lg bg-tab-eml text-on-tab-eml p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">mark_email_read</span>6. .eml a Excel</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Extrae remitente, asunto, fecha y cuerpo a hoja Excel.</p>
+      </button>
+      <button type="button" data-tool="csv" class="text-left rounded-lg bg-tab-csv text-on-tab-csv p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">table_view</span>7. CSVs a PDF</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Combina varios archivos CSV en una tabla PDF.</p>
+      </button>
+      <button type="button" data-tool="ppt" class="text-left rounded-lg bg-tab-ppt text-on-tab-ppt p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">slideshow</span>8. PDF a PowerPoint</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Convierte cada página en diapositiva PPTX numerada.</p>
+      </button>
+      <button type="button" data-tool="sign" class="text-left rounded-lg bg-tab-sign text-on-tab-sign p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">draw</span>9. Firma visual</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Dibuja tu firma o sube una imagen PNG/JPG al PDF.</p>
+      </button>
+      <button type="button" data-tool="exceldash" class="text-left rounded-lg bg-tab-excel text-on-tab-excel p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">analytics</span>10. Dashboard Excel</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Sube una Excel y genera métricas y tablas al instante.</p>
+      </button>
+      <button type="button" data-tool="mp3" class="text-left rounded-lg bg-tab-mp3 text-on-tab-mp3 p-gutter-md shadow-sm hover:scale-[1.01] transition-transform ring-2 ring-on-tab-mp3/30">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">graphic_eq</span>11. PDF a MP3</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Lectura en voz natural en español y descarga directa en MP3.</p>
+      </button>
+      <button type="button" data-tool="mp3merge" class="text-left rounded-lg bg-tab-eml text-on-tab-eml p-gutter-md shadow-sm hover:scale-[1.01] transition-transform">
+        <div class="flex items-center gap-2 font-headline text-title-md"><span class="material-symbols-outlined">library_music</span>13. Unir ficheros MP3</div>
+        <p class="font-body text-body-md mt-1 opacity-90">Junta varios audios MP3 en uno solo, ordenados a tu gusto.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- ESPACIO DE TRABAJO -->
+  <section id="mergeWorkspace" class="hidden rounded-xl bg-blue-glass/75 backdrop-blur-xl border border-blue-glass-border p-gutter-lg md:p-gutter-xl shadow-2xl max-w-5xl w-full text-on-blue-glass flex-col gap-gutter-lg">
+
+    <!-- PANEL 1: Comprimir PDF -->
+    <div id="panel-compress" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-compress text-on-tab-compress flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">compress</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Comprimir PDF</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Reduce el tamaño del PDF optimizando sus páginas en tu navegador</p>
+        </div>
+      </header>
+      <div id="zoneCompress" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona un archivo PDF</span>
+          <span id="compressFileName" class="font-label text-label-sm text-light-on-surface-variant">Ningún archivo seleccionado</span>
+        </div>
+        <label for="compressPdf" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">upload_file</span> Seleccionar PDF
+        </label>
+        <input type="file" id="compressPdf" accept="application/pdf" autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <label for="compressQuality" class="font-label text-label-sm text-on-blue-glass block mb-1">Calidad de compresión:</label>
+        <select id="compressQuality" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-3 py-2 font-body text-body-md text-light-on-surface">
+          <option value="0.3">Baja (más compresión, menor peso)</option>
+          <option value="0.6" selected>Media (equilibrio recomendado)</option>
+          <option value="0.85">Alta (menos compresión, mejor calidad)</option>
+        </select>
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusCompress">Listo</span><span id="pctCompress" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progCompress" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnCompress_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnCompress_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Comprimir y descargar</button>
+        <button type="button" id="btnCompress_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Fotos a PDF -->
+    <div id="panel-images" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-images text-on-tab-images flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">imagesmode</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Fotos a PDF en un solo fichero</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Convierte imágenes JPG, PNG, GIF o WebP en un único PDF</p>
+        </div>
+      </header>
+      <div id="zoneImages" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona tus imágenes</span>
+          <span id="imagesFileInfo" class="font-label text-label-sm text-light-on-surface-variant">0 imágenes seleccionadas</span>
+        </div>
+        <label for="imagesFiles" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">add_photo_alternate</span> Seleccionar imágenes
+        </label>
+        <input type="file" id="imagesFiles" accept="image/*" multiple autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusImages">Listo</span><span id="pctImages" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progImages" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnImages_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnImages_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Crear y descargar PDF</button>
+        <button type="button" id="btnImages_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Unir y ordenar formatos -->
+    <div id="panel-merge" class="tool-panel hidden flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md">merge_type</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-blue-glass">Unir y ordenar formatos</h2>
+            <p class="font-body text-body-md text-on-blue-glass">Previsualiza el contenido de cada fichero y arrástralos para elegir el orden exacto</p>
+          </div>
+        </div>
+        <span id="demoStatusBadge" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm shrink-0">Sin archivos</span>
+      </header>
+
+      <div id="demoDropZone" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">cloud_upload</span>
+          <div>
+            <span class="font-label text-label-lg text-on-blue-glass block">Añade PDFs, fotos, texto o Word (.docx)</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Puedes añadir en varias tandas o arrastrar archivos aquí</span>
+          </div>
+        </div>
+        <label for="demoAddFiles" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>Añadir archivos</span>
+        </label>
+        <input type="file" id="demoAddFiles" accept=".pdf,image/*,.txt,.docx" multiple autocomplete="off" class="file-input">
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span id="demoCounter" class="font-mono text-mono-sm text-on-blue-glass">0 archivos en cola</span>
+          <label class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-blue-glass cursor-pointer">
+            <input type="checkbox" id="mergeHeaderCheck" checked class="rounded text-light-primary focus:ring-light-primary">
+            Cabecera con nombre fichero original
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" id="demoSortAZ" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-md">sort_by_alpha</span> Ordenar A–Z
+          </button>
+          <button type="button" id="demoReverse" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-md">swap_vert</span> Invertir orden
+          </button>
+          <button type="button" id="demoClear" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-md">delete_sweep</span> Limpiar todo
+          </button>
+        </div>
+      </div>
+
+      <div id="demoGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest/65 border border-blue-glass-border min-h-40"></div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div>
+          <div class="flex justify-between font-label text-label-sm mb-1">
+            <span id="mergeStatusText">Añade archivos para unir</span>
+            <span id="mergeProgPct" class="font-mono text-mono-sm text-on-blue-glass">0 %</span>
+          </div>
+          <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden">
+            <div id="mergeProgBar" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <button type="button" id="btnMergeWhatsApp" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+          <button type="button" id="btnMergeDownload" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm hover:bg-light-primary-container"><span class="material-symbols-outlined text-title-md">download</span>Unir y descargar PDF</button>
+          <button type="button" id="btnMergeEmail" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs shadow-sm hover:opacity-90"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: Carpeta a PDF -->
+    <div id="panel-folder" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-folder text-on-tab-folder flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">folder_open</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Carpeta a PDF unificado</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Une todos los PDFs, imágenes y TXT de una carpeta con cabecera y numeración</p>
+        </div>
+      </header>
+      <div id="zoneNum" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona una carpeta</span>
+          <span id="folderFileInfo" class="font-label text-label-sm text-light-on-surface-variant">Ninguna carpeta seleccionada</span>
+        </div>
+        <label for="numFolder" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">drive_folder_upload</span> Seleccionar carpeta
+        </label>
+        <input type="file" id="numFolder" webkitdirectory multiple autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusNum">Listo</span><span id="pctNum" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progNum" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnNum_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnNum_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Unir carpeta y descargar</button>
+        <button type="button" id="btnNum_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 5: Renombrar con regex -->
+    <div id="panel-rename" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-rename text-on-tab-rename flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">auto_fix_high</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Renombrar archivos con regex</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Renombra archivos masivamente y descárgalos en un ZIP</p>
+        </div>
+      </header>
+      <div id="zoneRename" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona carpeta de archivos</span>
+          <span id="renameFileInfo" class="font-label text-label-sm text-light-on-surface-variant">0 archivos cargados</span>
+        </div>
+        <label for="renameFolder" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">folder</span> Seleccionar carpeta
+        </label>
+        <input type="file" id="renameFolder" webkitdirectory multiple autocomplete="off" class="file-input">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div>
+          <label for="regexIn" class="font-label text-label-sm text-on-blue-glass block mb-1">Patrón regex:</label>
+          <input type="text" id="regexIn" value="^(.+?)\s*-\s*(\d{4}-\d{2}-\d{2}\s+\d{4}(?:-\d+)?)(\.eml)$" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-3 py-2 font-mono text-mono-sm text-light-on-surface">
+        </div>
+        <div>
+          <label for="replaceFmt" class="font-label text-label-sm text-on-blue-glass block mb-1">Nuevo formato ($1, $2…):</label>
+          <input type="text" id="replaceFmt" value="$2.$1$3" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-3 py-2 font-mono text-mono-sm text-light-on-surface">
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusRename">Listo</span><span id="pctRename" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progRename" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnRename_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnRename_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Renombrar y descargar ZIP</button>
+        <button type="button" id="btnRename_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 6: .eml a Excel -->
+    <div id="panel-eml" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-eml text-on-tab-eml flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">mark_email_read</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Extraer correos .eml a Excel</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Extrae fecha, remitente, asunto, destinatario y cuerpo a una hoja Excel (.xlsx)</p>
+        </div>
+      </header>
+      <div id="zoneEml" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona carpeta con archivos .eml</span>
+          <span id="emlFileInfo" class="font-label text-label-sm text-light-on-surface-variant">0 correos .eml seleccionados</span>
+        </div>
+        <label for="emlFolder" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">folder</span> Seleccionar carpeta .eml
+        </label>
+        <input type="file" id="emlFolder" webkitdirectory multiple autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusEml">Listo</span><span id="pctEml" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progEml" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnEml_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnEml_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Generar y descargar Excel</button>
+        <button type="button" id="btnEml_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 7: CSVs a PDF -->
+    <div id="panel-csv" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-csv text-on-tab-csv flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">table_view</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Unir CSVs y convertir a PDF</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Combina varios archivos CSV en una tabla PDF apaisada</p>
+        </div>
+      </header>
+      <div id="zoneCsv" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona archivos CSV</span>
+          <span id="csvFileInfo" class="font-label text-label-sm text-light-on-surface-variant">0 archivos CSV seleccionados</span>
+        </div>
+        <label for="csvFiles" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">upload_file</span> Seleccionar CSVs
+        </label>
+        <input type="file" id="csvFiles" accept=".csv" multiple autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusCsv">Listo</span><span id="pctCsv" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progCsv" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnCsv_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnCsv_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Convertir y descargar PDF</button>
+        <button type="button" id="btnCsv_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 8: PDF a PowerPoint -->
+    <div id="panel-ppt" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-ppt text-on-tab-ppt flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">slideshow</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">PDF a PowerPoint con hojas numeradas</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Convierte cada página de tus PDFs en una diapositiva PPTX numerada</p>
+        </div>
+      </header>
+      <div id="zonePpt" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona uno o varios PDFs</span>
+          <span id="pptFileInfo" class="font-label text-label-sm text-light-on-surface-variant">0 PDFs seleccionados</span>
+        </div>
+        <label for="pdfPpt" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">upload_file</span> Seleccionar PDFs
+        </label>
+        <input type="file" id="pdfPpt" accept="application/pdf" multiple autocomplete="off" class="file-input">
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusPpt">Listo</span><span id="pctPpt" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progPpt" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnPpt_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnPpt_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Crear y descargar PPTX</button>
+        <button type="button" id="btnPpt_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 9: Firma visual -->
+    <div id="panel-sign" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-tab-sign text-on-tab-sign flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md">draw</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-blue-glass">Añadir firma visual al PDF</h2>
+          <p class="font-body text-body-md text-on-blue-glass">Dibuja tu firma o sube una imagen PNG/JPG y colócala en el PDF</p>
+        </div>
+      </header>
+      <div id="zoneSign" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona el PDF a firmar</span>
+          <span id="signFileInfo" class="font-label text-label-sm text-light-on-surface-variant">Ningún PDF seleccionado</span>
+        </div>
+        <label for="signPdf" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">upload_file</span> Seleccionar PDF
+        </label>
+        <input type="file" id="signPdf" accept="application/pdf" autocomplete="off" class="file-input">
+      </div>
+      <div class="flex flex-wrap gap-gutter-md items-center">
+        <label class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-blue-glass cursor-pointer">
+          <input type="radio" name="signType" value="draw" checked class="text-light-primary"> Dibujar firma
+        </label>
+        <label class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-blue-glass cursor-pointer">
+          <input type="radio" name="signType" value="image" class="text-light-primary"> Subir imagen de firma
+        </label>
+        <label class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-blue-glass cursor-pointer ml-auto">
+          <input type="checkbox" id="signAllPages" checked class="rounded text-light-primary"> Aplicar en todas las páginas
+        </label>
+      </div>
+      <div id="signDrawArea" class="rounded-lg bg-light-surface-container-lowest p-3 border border-blue-glass-border">
+        <canvas id="signatureCanvas" width="600" height="160" class="w-full h-40 border border-dashed border-light-outline-variant rounded-md bg-light-surface-container-lowest touch-none"></canvas>
+        <button type="button" id="clearSignatureBtn" class="mt-2 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Borrar firma</button>
+      </div>
+      <div id="signImageArea" class="hidden rounded-lg bg-light-surface-container-lowest/75 p-gutter-md border border-dashed border-blue-glass-border flex items-center justify-between">
+        <span id="signImagePreview" class="font-label text-label-sm text-on-blue-glass">Sube PNG o JPG de tu firma</span>
+        <label for="signImageInput" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">Seleccionar imagen</label>
+        <input type="file" id="signImageInput" accept="image/png,image/jpeg" autocomplete="off" class="file-input">
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+        <div><label for="signPosX" class="font-label text-label-sm text-on-blue-glass block mb-1">Posición X (%)</label><input type="number" id="signPosX" value="70" min="0" max="100" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-2.5 py-1.5 text-light-on-surface"></div>
+        <div><label for="signPosY" class="font-label text-label-sm text-on-blue-glass block mb-1">Posición Y (%)</label><input type="number" id="signPosY" value="15" min="0" max="100" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-2.5 py-1.5 text-light-on-surface"></div>
+        <div><label for="signWidth" class="font-label text-label-sm text-on-blue-glass block mb-1">Ancho (%)</label><input type="number" id="signWidth" value="20" min="5" max="50" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-2.5 py-1.5 text-light-on-surface"></div>
+        <div><label for="signHeight" class="font-label text-label-sm text-on-blue-glass block mb-1">Alto (%)</label><input type="number" id="signHeight" value="10" min="5" max="30" class="w-full rounded-lg bg-light-surface-container-lowest border border-blue-glass-border px-2.5 py-1.5 text-light-on-surface"></div>
+      </div>
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusSign">Listo</span><span id="pctSign" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progSign" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnSign_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnSign_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Firmar y descargar PDF</button>
+        <button type="button" id="btnSign_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 10: Dashboard Excel -->
+    <div id="panel-exceldash" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-tab-excel text-on-tab-excel flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md">analytics</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-blue-glass">Dashboard Excel</h2>
+            <p class="font-body text-body-md text-on-blue-glass">Sube un archivo Excel (.xlsx, .xls, .csv) para ver sus registros</p>
+          </div>
+        </div>
+      </header>
+      <div id="zoneExcelDash" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-lg text-on-blue-glass block">Selecciona o arrastra tu archivo Excel</span>
+          <span id="excelDashFileInfo" class="font-label text-label-sm text-light-on-surface-variant">Ningún archivo cargado</span>
+        </div>
+        <label for="excelDashInput" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">upload_file</span> Subir Excel
+        </label>
+        <input type="file" id="excelDashInput" accept=".xlsx,.xls,.csv" autocomplete="off" class="file-input">
+      </div>
+      <p class="font-label text-label-sm text-on-blue-glass">Dashboard de ejemplo con datos ficticios (cuando subas un Excel, sus registros aparecen en la tabla de abajo):</p>
+      <div id="dashExample" class="dx"></div>
+      <div class="rounded-lg bg-light-surface-container-lowest/85 border border-blue-glass-border p-gutter-md overflow-x-auto max-h-72">
+        <table id="dashPreviewTable" class="w-full text-left border-collapse font-body text-label-sm text-light-on-surface"></table>
+      </div>
+    </div>
+
+    <!-- PANEL 11: PDF A MP3 -->
+    <div id="panel-mp3" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-tab-mp3 text-on-tab-mp3 flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md">graphic_eq</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">PDF a MP3 · Lector de Voz</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Escucha en vivo o descarga el audio en MP3 con voces en español.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="mp3DemoTextBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-body-md">auto_stories</span>Texto de prueba
+          </button>
+          <button type="button" id="clearMp3Btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md">delete_sweep</span>Limpiar
+          </button>
+        </div>
+      </header>
+
+      <!-- Zona de carga PDF/TXT -->
+      <div id="mp3DropZone" class="relative rounded-lg border-2 border-dashed border-light-primary/40 bg-light-surface/90 p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md transition-colors hover:bg-light-surface">
+        <div class="flex items-center gap-gutter-sm text-left">
+          <div class="w-12 h-12 rounded-lg bg-tab-mp3 text-on-tab-mp3 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md">picture_as_pdf</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">Adjunta o arrastra tu PDF o TXT</p>
+            <p id="mp3FileInfo" class="font-body text-body-md text-light-on-surface-variant">Ningún archivo seleccionado</p>
+          </div>
+        </div>
+        <label for="mp3Pdf" class="px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center gap-1.5 shrink-0 cursor-pointer hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md">upload_file</span>Explorar
+        </label>
+        <input type="file" id="mp3Pdf" accept=".pdf,.txt,application/pdf,text/plain" autocomplete="off" class="file-input">
+      </div>
+
+      <!-- Selector de voz -->
+      <div class="rounded-lg bg-light-surface/90 border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <label for="mp3VoiceSelect" class="font-label text-label-lg text-light-on-surface">Voz para descarga MP3</label>
+        <select id="mp3VoiceSelect" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface">
+          <optgroup label="España">
+            <option value="es_ES-davefx-medium">Dave (España) — calidad media</option>
+            <option value="es_ES-sharvard-medium">Sharvard (España) — calidad media</option>
+            <option value="es_ES-mls_10246-low">MLS 10246 (España) — calidad básica</option>
+            <option value="es_ES-mls_9972-low">MLS 9972 (España) — calidad básica</option>
+            <option value="es_ES-carlfm-x_low">Carl (España) — ligera y rápida</option>
+          </optgroup>
+          <optgroup label="México">
+            <option value="es_MX-claude-high">Claude (México) — alta calidad</option>
+            <option value="es_MX-ald-medium">Ald (México) — calidad media</option>
+          </optgroup>
+          <optgroup label="Argentina">
+            <option value="es_AR-daniela-high">Daniela (Argentina) — alta calidad</option>
+          </optgroup>
+        </select>
+        <button type="button" id="btnMp3Sample" class="self-start px-4 py-2 rounded-full bg-tab-mp3 text-on-tab-mp3 font-label text-label-sm inline-flex items-center gap-1.5 hover:opacity-90">
+          <span class="material-symbols-outlined text-body-md">record_voice_over</span>Probar esta voz (frase corta)
+        </button>
+        <p class="font-body text-label-sm text-light-on-surface-variant">El texto largo se divide automáticamente en fragmentos para generar el MP3 completo sin cortes. La voz se descarga solo la primera vez y todo se procesa en tu navegador.</p>
+      </div>
+
+      <!-- Controles de reproducción en vivo -->
+      <div class="rounded-lg bg-light-surface/90 border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btnMp3Play" class="px-4 py-2 rounded-full bg-tab-mp3 text-on-tab-mp3 font-label text-label-lg inline-flex items-center gap-1.5 hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md">play_arrow</span>Escuchar (voz del sistema)
+          </button>
+          <button type="button" id="btnMp3Pause" class="px-3.5 py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center gap-1 hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-body-md">pause</span>Pausar / Seguir
+          </button>
+          <button type="button" id="btnMp3Stop" class="px-3.5 py-2 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm inline-flex items-center gap-1 hover:opacity-90">
+            <span class="material-symbols-outlined text-body-md">stop</span>Detener
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="mp3RateRange" class="block font-label text-label-sm text-light-on-surface-variant">Velocidad (en vivo): <span id="mp3RateVal">1.0x</span></label>
+            <input id="mp3RateRange" type="range" min="0.5" max="2" step="0.1" value="1.0" class="w-full accent-light-primary">
+          </div>
+          <div>
+            <label for="mp3PitchRange" class="block font-label text-label-sm text-light-on-surface-variant">Tono (en vivo): <span id="mp3PitchVal">1.0</span></label>
+            <input id="mp3PitchRange" type="range" min="0.5" max="2" step="0.1" value="1.0" class="w-full accent-light-primary">
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="mp3TextPreview" class="font-label text-label-sm text-light-on-surface-variant">Texto del documento (editable)</label>
+          <span id="mp3WordCount" class="font-label text-label-sm text-light-on-surface-variant">0 palabras</span>
+        </div>
+        <textarea id="mp3TextPreview" rows="6" placeholder="El texto del PDF aparecerá aquí automáticamente..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface"></textarea>
+      </div>
+
+      <!-- Progreso -->
+      <div class="rounded-lg bg-light-surface/90 p-gutter-sm border border-light-outline-variant/60">
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusMp3">Listo</span><span id="pctMp3">0 %</span></div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div id="progMp3" class="h-full bg-light-primary transition-all" style="width:0%"></div></div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnMp3_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar MP3 por WhatsApp</button>
+        <button type="button" id="btnMp3_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Descargar MP3</button>
+        <button type="button" id="btnMp3_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+
+    <!-- PANEL 13: UNIR MP3 -->
+    <div id="panel-mp3merge" class="tool-panel hidden flex-col gap-gutter-md">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-tab-eml text-on-tab-eml flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md">library_music</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-blue-glass">Unir ficheros MP3</h2>
+            <p class="font-body text-body-md text-on-blue-glass">Junta varios audios MP3 en uno solo sin perder calidad (no se recodifica)</p>
+          </div>
+        </div>
+        <span id="mp3mBadge" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm shrink-0">Sin archivos</span>
+      </header>
+
+      <div id="mp3mDrop" class="border-2 border-dashed border-blue-glass-border rounded-lg p-gutter-md bg-light-surface-container-lowest/75 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">audio_file</span>
+          <div>
+            <span class="font-label text-label-lg text-on-blue-glass block">Añade tus ficheros MP3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Puedes añadir en varias tandas o arrastrarlos aquí</span>
+          </div>
+        </div>
+        <label for="mp3mInput" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer shadow-sm">
+          <span class="material-symbols-outlined text-title-md">add</span>Añadir MP3
+        </label>
+        <input type="file" id="mp3mInput" accept=".mp3,audio/mpeg" multiple autocomplete="off" class="file-input">
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span id="mp3mCounter" class="font-mono text-mono-sm text-on-blue-glass">0 archivos en cola</span>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" id="mp3mSort" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-md">sort_by_alpha</span> Ordenar A–Z</button>
+          <button type="button" id="mp3mReverse" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-on-blue-glass font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-md">swap_vert</span> Invertir orden</button>
+          <button type="button" id="mp3mClear" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90 inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-md">delete_sweep</span> Limpiar todo</button>
+        </div>
+      </div>
+
+      <div id="mp3mList" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest/65 border border-blue-glass-border min-h-40"></div>
+
+      <div>
+        <div class="flex justify-between font-label text-label-sm mb-1"><span id="statusMp3m">Añade archivos para unir</span><span id="pctMp3m" class="font-mono text-mono-sm">0 %</span></div>
+        <div class="bg-light-surface-container-lowest/80 h-2.5 rounded-full overflow-hidden"><div id="progMp3m" class="h-full bg-light-primary-container rounded-full transition-all" style="width: 0%"></div></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <button type="button" id="btnMp3m_wa" class="py-3 px-gutter-md rounded-full bg-success text-on-success font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">chat</span>Enviar por WhatsApp</button>
+        <button type="button" id="btnMp3m_dl" class="py-3 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">download</span>Unir y descargar MP3</button>
+        <button type="button" id="btnMp3m_em" class="py-3 px-gutter-md rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md">mail</span>Enviar por Email</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Librerías externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    // ============================================================
+    // UTILIDADES GLOBALES
+    // ============================================================
+    function setToolProgress(barId, pctId, statusId, pct, text) {
+      const bar = $(barId);
+      const pctEl = $(pctId);
+      const stEl = $(statusId);
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      if (pctEl) pctEl.textContent = `${Math.round(pct)} %`;
+      if (stEl && text !== undefined) stEl.textContent = text;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function shareOrDownload(blob, filename, mode, statusId) {
+      if (mode === 'wa') {
+        const shareFile = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+        if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+          await navigator.share({ files: [shareFile], title: filename });
+        } else {
+          triggerDownload(blob, filename);
+          window.open(`https://wa.me/?text=${encodeURIComponent('Te envío el archivo: ' + filename)}`, '_blank', 'noopener');
+        }
+      } else if (mode === 'em') {
+        triggerDownload(blob, filename);
+        window.location.href = `mailto:?subject=${encodeURIComponent(filename + ' - ServiPDF Pro')}&body=${encodeURIComponent('Adjunto el archivo generado con ServiPDF Pro: ' + filename)}`;
+      } else {
+        triggerDownload(blob, filename);
+      }
+      if (statusId && $(statusId)) $(statusId).textContent = `Listo: ${filename}`;
+    }
+
+    function safeWinAnsi(str) {
+      return String(str || '').replace(/[^\x20-\x7E\xA0-\xFF]/g, '?');
+    }
+
+    async function imageFileToPngBytes(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = url;
+        });
+        const cvs = document.createElement('canvas');
+        cvs.width = img.naturalWidth || img.width;
+        cvs.height = img.naturalHeight || img.height;
+        cvs.getContext('2d').drawImage(img, 0, 0);
+        const blob = await new Promise((res) => cvs.toBlob(res, 'image/png'));
+        return new Uint8Array(await blob.arrayBuffer());
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function setupDropZone(zoneId, inputId, onFiles) {
+      const zone = $(zoneId);
+      const inp = $(inputId);
+      if (!zone || !inp) return;
+      inp.addEventListener('change', () => { if (inp.files?.length) onFiles(inp.files); });
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('opacity-90'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('opacity-90'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('opacity-90');
+        if (e.dataTransfer.files?.length) onFiles(e.dataTransfer.files);
+      });
+    }
+
+    // ============================================================
+    // NAVEGACIÓN: PRIMERA PÁGINA = PORTADA CON LAS 11 FUNCIONES
+    // ============================================================
+    let activeTool = 'mp3';
+    const portadaEl = $('portadaView');
+    const mergeEl = $('mergeWorkspace');
+    const toggleLabel = $('togglePortadaLabel');
+
+    function showPortada(show) {
+      portadaEl.classList.toggle('hidden', !show);
+      portadaEl.classList.toggle('flex', show);
+      mergeEl.classList.toggle('hidden', show);
+      mergeEl.classList.toggle('flex', !show);
+      if (show) {
+        document.querySelectorAll('.tool-tab').forEach((btn) => {
+          btn.classList.remove('ring-2', 'ring-light-on-surface', 'shadow-sm');
+        });
+        toggleLabel.textContent = 'Inicio (12 herramientas)';
+      } else {
+        toggleLabel.textContent = 'Ver todas (12 herramientas)';
+      }
+    }
+
+    function switchTool(toolKey) {
+      activeTool = toolKey;
+      showPortada(false);
+      document.querySelectorAll('.tool-panel').forEach((p) => {
+        const isTarget = p.id === `panel-${toolKey}`;
+        p.classList.toggle('hidden', !isTarget);
+        p.classList.toggle('flex', isTarget);
+      });
+      document.querySelectorAll('.tool-tab').forEach((btn) => {
+        const isTarget = btn.dataset.tool === toolKey;
+        btn.classList.toggle('ring-2', isTarget);
+        btn.classList.toggle('ring-light-on-surface', isTarget);
+        btn.classList.toggle('shadow-sm', isTarget);
+      });
+    }
+
+    document.querySelectorAll('[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTool(btn.dataset.tool));
+    });
+    $('togglePortadaBtn').addEventListener('click', () => showPortada(true));
+    $('brandPortadaBtn').addEventListener('click', () => showPortada(true));
+
+    // ============================================================
+    // ESTADO GLOBAL Y LIMPIEZA
+    // ============================================================
+    let sampleItems = [];
+    let compressFile = null;
+    let imageFilesList = [];
+    let folderFilesList = [];
+    let renameFilesList = [];
+    let emlFilesList = [];
+    let csvFilesList = [];
+    let pptFilesList = [];
+    let signPdfFile = null;
+    let signImageData = null;
+    let mp3File = null;
+
+    const sigCanvas = $('signatureCanvas');
+    const signaturePad = (sigCanvas && typeof SignaturePad !== 'undefined') ? new SignaturePad(sigCanvas, { minWidth: 2, maxWidth: 4 }) : null;
+
+    function clearAllUploadedFiles() {
+      sampleItems.forEach((item) => {
+        if (item.thumbUrl && item.thumbUrl.startsWith('blob:')) {
+          try { URL.revokeObjectURL(item.thumbUrl); } catch (e) {}
+        }
+      });
+      sampleItems = [];
+      compressFile = null;
+      imageFilesList = [];
+      folderFilesList = [];
+      renameFilesList = [];
+      emlFilesList = [];
+      csvFilesList = [];
+      pptFilesList = [];
+      signPdfFile = null;
+      signImageData = null;
+      mp3File = null;
+      if (signaturePad) signaturePad.clear();
+
+      ['demoAddFiles', 'compressPdf', 'imagesFiles', 'numFolder', 'renameFolder', 'emlFolder', 'csvFiles', 'pdfPpt', 'signPdf', 'signImageInput', 'excelDashInput', 'mp3Pdf'].forEach((id) => {
+        const el = $(id);
+        if (el) el.value = '';
+      });
+
+      if ($('compressFileName')) $('compressFileName').textContent = 'Ningún archivo seleccionado';
+      if ($('imagesFileInfo')) $('imagesFileInfo').textContent = '0 imágenes seleccionadas';
+      if ($('folderFileInfo')) $('folderFileInfo').textContent = 'Ninguna carpeta seleccionada';
+      if ($('renameFileInfo')) $('renameFileInfo').textContent = '0 archivos cargados';
+      if ($('emlFileInfo')) $('emlFileInfo').textContent = '0 correos .eml seleccionados';
+      if ($('csvFileInfo')) $('csvFileInfo').textContent = '0 archivos CSV seleccionados';
+      if ($('pptFileInfo')) $('pptFileInfo').textContent = '0 PDFs seleccionados';
+      if ($('signFileInfo')) $('signFileInfo').textContent = 'Ningún PDF seleccionado';
+      if ($('signImagePreview')) $('signImagePreview').textContent = 'Sube PNG o JPG de tu firma';
+      if ($('mp3FileInfo')) $('mp3FileInfo').textContent = 'Ningún archivo seleccionado';
+      if ($('mp3TextPreview')) $('mp3TextPreview').value = '';
+
+      setToolProgress('mergeProgBar', 'mergeProgPct', 'mergeStatusText', 0, 'Añade archivos para unir');
+      setToolProgress('progCompress', 'pctCompress', 'statusCompress', 0, 'Listo');
+      setToolProgress('progImages', 'pctImages', 'statusImages', 0, 'Listo');
+      setToolProgress('progNum', 'pctNum', 'statusNum', 0, 'Listo');
+      setToolProgress('progRename', 'pctRename', 'statusRename', 0, 'Listo');
+      setToolProgress('progEml', 'pctEml', 'statusEml', 0, 'Listo');
+      setToolProgress('progCsv', 'pctCsv', 'statusCsv', 0, 'Listo');
+      setToolProgress('progPpt', 'pctPpt', 'statusPpt', 0, 'Listo');
+      setToolProgress('progSign', 'pctSign', 'statusSign', 0, 'Listo');
+      setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, 'Listo');
+
+      renderDemoGrid();
+      updateMp3WordCount();
+    }
+
+    // ============================================================
+    // 1. COMPRIMIR PDF
+    // ============================================================
+    setupDropZone('zoneCompress', 'compressPdf', (files) => {
+      compressFile = files[0];
+      $('compressFileName').textContent = `${compressFile.name} (${(compressFile.size / 1024).toFixed(1)} KB)`;
+      setToolProgress('progCompress', 'pctCompress', 'statusCompress', 0, 'PDF listo para comprimir');
+    });
+    async function runCompress(mode) {
+      if (!compressFile) { setToolProgress('progCompress', 'pctCompress', 'statusCompress', 0, 'Selecciona un PDF primero.'); return; }
+      try {
+        const quality = parseFloat($('compressQuality').value);
+        setToolProgress('progCompress', 'pctCompress', 'statusCompress', 5, 'Comprimiendo páginas...');
+        const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await compressFile.arrayBuffer()) }).promise;
+        const newPdf = await PDFLib.PDFDocument.create();
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const vp = page.getViewport({ scale: 1.2 });
+          const cvs = document.createElement('canvas');
+          cvs.width = vp.width; cvs.height = vp.height;
+          await page.render({ canvasContext: cvs.getContext('2d'), viewport: vp }).promise;
+          const jpgBlob = await new Promise((res) => cvs.toBlob(res, 'image/jpeg', quality));
+          const img = await newPdf.embedJpg(await jpgBlob.arrayBuffer());
+          const np = newPdf.addPage([img.width, img.height]);
+          np.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+          setToolProgress('progCompress', 'pctCompress', 'statusCompress', 5 + (p / pdf.numPages) * 90, `Página ${p} de ${pdf.numPages}...`);
+        }
+        const bytes = await newPdf.save();
+        const red = ((1 - bytes.byteLength / compressFile.size) * 100).toFixed(1);
+        await shareOrDownload(new Blob([bytes], { type: 'application/pdf' }), 'PDF_COMPRIMIDO.pdf', mode, 'statusCompress');
+        setToolProgress('progCompress', 'pctCompress', 'statusCompress', 100, `Comprimido: ${(bytes.byteLength / 1024).toFixed(1)} KB (${red}% reducción)`);
+      } catch (e) { setToolProgress('progCompress', 'pctCompress', 'statusCompress', 0, `Error: ${e.message}`); }
+    }
+    $('btnCompress_wa').addEventListener('click', () => runCompress('wa'));
+    $('btnCompress_dl').addEventListener('click', () => runCompress('dl'));
+    $('btnCompress_em').addEventListener('click', () => runCompress('em'));
+
+    // ============================================================
+    // 2. FOTOS A PDF
+    // ============================================================
+    setupDropZone('zoneImages', 'imagesFiles', (files) => {
+      imageFilesList = Array.from(files).filter((f) => ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(f.name.split('.').pop().toLowerCase()));
+      $('imagesFileInfo').textContent = `${imageFilesList.length} imagen(es) seleccionadas`;
+      setToolProgress('progImages', 'pctImages', 'statusImages', 0, 'Listo para crear PDF');
+    });
+    async function runImages(mode) {
+      if (!imageFilesList.length) { setToolProgress('progImages', 'pctImages', 'statusImages', 0, 'Selecciona al menos una imagen.'); return; }
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        for (let i = 0; i < imageFilesList.length; i++) {
+          const f = imageFilesList[i];
+          const ext = f.name.split('.').pop().toLowerCase();
+          const img = ext === 'png' ? await pdfDoc.embedPng(await f.arrayBuffer()) : (['jpg', 'jpeg'].includes(ext) ? await pdfDoc.embedJpg(await f.arrayBuffer()) : await pdfDoc.embedPng(await imageFileToPngBytes(f)));
+          const page = pdfDoc.addPage([img.width, img.height]);
+          page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+          setToolProgress('progImages', 'pctImages', 'statusImages', ((i + 1) / imageFilesList.length) * 90, `Añadiendo ${f.name}...`);
+        }
+        await shareOrDownload(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), 'IMAGENES_UNIDAS.pdf', mode, 'statusImages');
+        setToolProgress('progImages', 'pctImages', 'statusImages', 100, `PDF creado con ${imageFilesList.length} imagen(es)`);
+      } catch (e) { setToolProgress('progImages', 'pctImages', 'statusImages', 0, `Error: ${e.message}`); }
+    }
+    $('btnImages_wa').addEventListener('click', () => runImages('wa'));
+    $('btnImages_dl').addEventListener('click', () => runImages('dl'));
+    $('btnImages_em').addEventListener('click', () => runImages('em'));
+
+    // ============================================================
+    // 3. UNIR FORMATOS
+    // ============================================================
+    let dragSrc = null;
+    const grid = $('demoGrid');
+
+    function moveItem(from, to) {
+      if (to < 0 || to >= sampleItems.length || from === to) return;
+      const [m] = sampleItems.splice(from, 1);
+      sampleItems.splice(to, 0, m);
+      renderDemoGrid();
+    }
+
+    function renderDemoGrid() {
+      grid.innerHTML = '';
+      $('demoCounter').textContent = `${sampleItems.length} archivo${sampleItems.length === 1 ? '' : 's'} en cola`;
+      $('demoStatusBadge').textContent = sampleItems.length ? `${sampleItems.length} listo${sampleItems.length === 1 ? '' : 's'}` : 'Sin archivos';
+
+      if (sampleItems.length === 0) {
+        grid.innerHTML = `<div class="col-span-full flex flex-col items-center justify-center py-8 text-center text-on-blue-glass/80"><span class="material-symbols-outlined text-headline-lg mb-1 opacity-75">folder_open</span><p class="font-body text-body-md">Lista vacía. Añade PDFs, imágenes, texto o Word para ordenarlos.</p></div>`;
+        return;
+      }
+
+      sampleItems.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.draggable = true;
+        card.className = 'thumb-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant/70 p-gutter-sm shadow-sm flex flex-col gap-2 cursor-grab active:cursor-grabbing select-none';
+        const preview = item.thumbUrl
+          ? `<img src="${item.thumbUrl}" alt="${item.name}" class="w-full h-36 object-contain rounded-sm bg-light-surface-container-low border border-light-outline-variant/40 pointer-events-none">`
+          : `<div class="w-full h-36 rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col items-center justify-center p-2 pointer-events-none"><span class="material-symbols-outlined text-headline-md text-light-primary">description</span><span class="font-label text-label-sm text-light-on-surface-variant mt-1">${item.pages}</span></div>`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container">#${idx + 1}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">${item.pages}</span>
+            <button type="button" data-rm="${idx}" class="w-6 h-6 rounded-full bg-light-surface-container hover:bg-light-error-container flex items-center justify-center"><span class="material-symbols-outlined text-body-md">close</span></button>
+          </div>
+          ${preview}
+          <p class="font-label text-label-sm text-light-on-surface truncate" title="${item.name}">${item.name}</p>
+        `;
+        card.querySelector(`[data-rm="${idx}"]`).addEventListener('click', () => {
+          const [removed] = sampleItems.splice(idx, 1);
+          if (removed?.thumbUrl?.startsWith('blob:')) { try { URL.revokeObjectURL(removed.thumbUrl); } catch (e) {} }
+          renderDemoGrid();
+        });
+        card.addEventListener('dragstart', () => { dragSrc = idx; card.classList.add('dragging'); });
+        card.addEventListener('dragover', (e) => { e.preventDefault(); card.classList.add('drag-over'); });
+        card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+        card.addEventListener('drop', (e) => { e.preventDefault(); card.classList.remove('drag-over'); if (dragSrc !== null && dragSrc !== idx) moveItem(dragSrc, idx); });
+        card.addEventListener('dragend', () => { card.classList.remove('dragging'); dragSrc = null; });
+        grid.appendChild(card);
+      });
+    }
+
+    async function addRealFiles(fileList) {
+      for (const file of Array.from(fileList)) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        let thumbUrl = null, pages = `${Math.max(1, Math.round(file.size / 1024))} KB`;
+        if (ext === 'pdf' && typeof pdfjsLib !== 'undefined') {
+          try {
+            const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+            const page = await pdf.getPage(1);
+            const vp = page.getViewport({ scale: 0.45 });
+            const cvs = document.createElement('canvas');
+            cvs.width = vp.width; cvs.height = vp.height;
+            await page.render({ canvasContext: cvs.getContext('2d'), viewport: vp }).promise;
+            thumbUrl = cvs.toDataURL('image/jpeg', 0.8);
+            pages = `${pdf.numPages} pág.`;
+          } catch (e) {}
+        } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+          thumbUrl = URL.createObjectURL(file);
+          pages = 'Imagen';
+        }
+        sampleItems.push({ id: Date.now() + Math.random(), name: file.name, ext, pages, thumbUrl, file });
+      }
+      renderDemoGrid();
+    }
+
+    async function appendFileToPdf(mergedPdf, file, ext, addHeader, font) {
+      if (ext === 'pdf') {
+        const srcPdf = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        const copied = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+        copied.forEach((p) => {
+          if (addHeader) p.drawText(safeWinAnsi(file.name), { x: 24, y: p.getSize().height - 18, size: 9, font });
+          mergedPdf.addPage(p);
+        });
+      } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const embedded = ext === 'png' ? await mergedPdf.embedPng(buf) : (['jpg', 'jpeg'].includes(ext) ? await mergedPdf.embedJpg(buf) : await mergedPdf.embedPng(await imageFileToPngBytes(file)));
+        const page = mergedPdf.addPage([595.28, 841.89]);
+        const scale = Math.min(547 / embedded.width, 775 / embedded.height, 1);
+        page.drawImage(embedded, { x: (595.28 - embedded.width * scale) / 2, y: (841.89 - embedded.height * scale) / 2, width: embedded.width * scale, height: embedded.height * scale });
+      } else if (ext === 'txt') {
+        const lines = safeWinAnsi(await file.text()).split(/\r?\n/);
+        let page = mergedPdf.addPage([595.28, 841.89]), y = 800;
+        for (const rawLine of lines) {
+          for (const line of (rawLine.match(/.{1,90}/g) || [''])) {
+            if (y < 40) { page = mergedPdf.addPage([595.28, 841.89]); y = 812; }
+            page.drawText(line, { x: 32, y, size: 10.5, font });
+            y -= 15;
+          }
+        }
+      }
+    }
+
+    async function mergeAndExport(mode) {
+      if (!sampleItems.length) { setToolProgress('mergeProgBar', 'mergeProgPct', 'mergeStatusText', 0, 'Añade al menos un archivo.'); return; }
+      const addHeader = $('mergeHeaderCheck')?.checked;
+      try {
+        const mergedPdf = await PDFLib.PDFDocument.create();
+        const font = await mergedPdf.embedFont(PDFLib.StandardFonts.Helvetica);
+        for (let i = 0; i < sampleItems.length; i++) {
+          setToolProgress('mergeProgBar', 'mergeProgPct', 'mergeStatusText', ((i + 1) / sampleItems.length) * 90, `Procesando ${sampleItems[i].name}...`);
+          await appendFileToPdf(mergedPdf, sampleItems[i].file, sampleItems[i].ext, addHeader, font);
+        }
+        await shareOrDownload(new Blob([await mergedPdf.save()], { type: 'application/pdf' }), 'ServiPDF_Unido.pdf', mode, 'mergeStatusText');
+        setToolProgress('mergeProgBar', 'mergeProgPct', 'mergeStatusText', 100, 'PDF unido listo');
+      } catch (e) { setToolProgress('mergeProgBar', 'mergeProgPct', 'mergeStatusText', 0, `Error: ${e.message}`); }
+    }
+
+    setupDropZone('demoDropZone', 'demoAddFiles', (files) => { addRealFiles(files); $('demoAddFiles').value = ''; });
+    $('demoSortAZ').addEventListener('click', () => { sampleItems.sort((a, b) => a.name.localeCompare(b.name)); renderDemoGrid(); });
+    $('demoReverse').addEventListener('click', () => { sampleItems.reverse(); renderDemoGrid(); });
+    $('demoClear').addEventListener('click', clearAllUploadedFiles);
+    $('btnMergeDownload').addEventListener('click', () => mergeAndExport('dl'));
+    $('btnMergeWhatsApp').addEventListener('click', () => mergeAndExport('wa'));
+    $('btnMergeEmail').addEventListener('click', () => mergeAndExport('em'));
+
+    // ============================================================
+    // 4-10. RESTO DE HERRAMIENTAS
+    // ============================================================
+    setupDropZone('zoneNum', 'numFolder', (files) => {
+      folderFilesList = Array.from(files).filter((f) => ['pdf', 'jpg', 'jpeg', 'png', 'txt'].includes(f.name.split('.').pop().toLowerCase()));
+      $('folderFileInfo').textContent = `${folderFilesList.length} archivos compatibles`;
+    });
+    async function runFolder(mode) {
+      if (!folderFilesList.length) return;
+      const destPdf = await PDFLib.PDFDocument.create();
+      const font = await destPdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      for (const f of folderFilesList) await appendFileToPdf(destPdf, f, f.name.split('.').pop().toLowerCase(), true, font);
+      await shareOrDownload(new Blob([await destPdf.save()], { type: 'application/pdf' }), 'CARPETA_UNIFICADA.pdf', mode, 'statusNum');
+    }
+    $('btnNum_wa').addEventListener('click', () => runFolder('wa'));
+    $('btnNum_dl').addEventListener('click', () => runFolder('dl'));
+    $('btnNum_em').addEventListener('click', () => runFolder('em'));
+
+    setupDropZone('zoneRename', 'renameFolder', (files) => { renameFilesList = Array.from(files); $('renameFileInfo').textContent = `${renameFilesList.length} archivos`; });
+    async function runRename(mode) {
+      if (!renameFilesList.length) return;
+      const zip = new JSZip(), regex = new RegExp($('regexIn').value.trim(), 'i'), repl = $('replaceFmt').value.trim();
+      for (const f of renameFilesList) zip.file(f.name.replace(regex, repl), await f.arrayBuffer());
+      await shareOrDownload(await zip.generateAsync({ type: 'blob' }), 'RENOMBRADOS.zip', mode, 'statusRename');
+    }
+    $('btnRename_wa').addEventListener('click', () => runRename('wa'));
+    $('btnRename_dl').addEventListener('click', () => runRename('dl'));
+    $('btnRename_em').addEventListener('click', () => runRename('em'));
+
+    setupDropZone('zoneEml', 'emlFolder', (files) => { emlFilesList = Array.from(files).filter((f) => f.name.endsWith('.eml')); $('emlFileInfo').textContent = `${emlFilesList.length} .eml`; });
+    async function runEml(mode) {
+      if (!emlFilesList.length) return;
+      const rows = [];
+      for (const f of emlFilesList) rows.push({ Archivo: f.name, Contenido: (await f.text()).slice(0, 500) });
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Mails');
+      await shareOrDownload(new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })]), 'Mails.xlsx', mode, 'statusEml');
+    }
+    $('btnEml_wa').addEventListener('click', () => runEml('wa'));
+    $('btnEml_dl').addEventListener('click', () => runEml('dl'));
+    $('btnEml_em').addEventListener('click', () => runEml('em'));
+
+    setupDropZone('zoneCsv', 'csvFiles', (files) => { csvFilesList = Array.from(files); $('csvFileInfo').textContent = `${csvFilesList.length} CSVs`; });
+    async function runCsv(mode) {
+      if (!csvFilesList.length) return;
+      let headers = [], rows = [];
+      for (let i = 0; i < csvFilesList.length; i++) {
+        const p = Papa.parse(await csvFilesList[i].text(), { skipEmptyLines: true }).data;
+        if (i === 0) { headers = p[0]; rows.push(...p.slice(1)); } else rows.push(...p.slice(1));
+      }
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape' });
+      doc.autoTable({ head: [headers], body: rows });
+      await shareOrDownload(doc.output('blob'), 'CSVS_UNIDOS.pdf', mode, 'statusCsv');
+    }
+    $('btnCsv_wa').addEventListener('click', () => runCsv('wa'));
+    $('btnCsv_dl').addEventListener('click', () => runCsv('dl'));
+    $('btnCsv_em').addEventListener('click', () => runCsv('em'));
+
+    setupDropZone('zonePpt', 'pdfPpt', (files) => { pptFilesList = Array.from(files); $('pptFileInfo').textContent = `${pptFilesList.length} PDFs`; });
+    async function runPpt(mode) {
+      if (!pptFilesList.length) return;
+      const pptx = new PptxGenJS();
+      for (const file of pptFilesList) {
+        const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p), vp = page.getViewport({ scale: 1.5 });
+          const cvs = document.createElement('canvas'); cvs.width = vp.width; cvs.height = vp.height;
+          await page.render({ canvasContext: cvs.getContext('2d'), viewport: vp }).promise;
+          pptx.addSlide().addImage({ data: cvs.toDataURL('image/jpeg', 0.9), x: 0, y: 0, w: '100%', h: '100%' });
+        }
+      }
+      await shareOrDownload(await pptx.write({ outputType: 'blob' }), 'PRESENTACION.pptx', mode, 'statusPpt');
+    }
+    $('btnPpt_wa').addEventListener('click', () => runPpt('wa'));
+    $('btnPpt_dl').addEventListener('click', () => runPpt('dl'));
+    $('btnPpt_em').addEventListener('click', () => runPpt('em'));
+
+    setupDropZone('zoneSign', 'signPdf', (files) => { signPdfFile = files[0]; $('signFileInfo').textContent = signPdfFile?.name || ''; });
+    $('clearSignatureBtn')?.addEventListener('click', () => signaturePad?.clear());
+    async function runSign(mode) {
+      if (!signPdfFile || !signaturePad || signaturePad.isEmpty()) return;
+      const pdfDoc = await PDFLib.PDFDocument.load(await signPdfFile.arrayBuffer(), { ignoreEncryption: true });
+      const imgBytes = await imageFileToPngBytes(await new Promise(r => signaturePad.toBlob(r)));
+      const img = await pdfDoc.embedPng(imgBytes);
+      pdfDoc.getPages().forEach(p => p.drawImage(img, { x: p.getWidth() * 0.7, y: p.getHeight() * 0.1, width: p.getWidth() * 0.2, height: p.getHeight() * 0.1 }));
+      await shareOrDownload(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), 'PDF_FIRMADO.pdf', mode, 'statusSign');
+    }
+    $('btnSign_wa').addEventListener('click', () => runSign('wa'));
+    $('btnSign_dl').addEventListener('click', () => runSign('dl'));
+    $('btnSign_em').addEventListener('click', () => runSign('em'));
+
+    setupDropZone('zoneExcelDash', 'excelDashInput', async (files) => {
+      const f = files[0]; if (!f) return;
+      $('excelDashFileInfo').textContent = f.name;
+      const wb = XLSX.read(await f.arrayBuffer());
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+      $('dashPreviewTable').innerHTML = rows.slice(0, 30).map((r, idx) =>
+        `<tr class="border-b">${r.map(c => idx === 0 ? `<th class="p-2 font-bold">${c ?? ''}</th>` : `<td class="p-2">${c ?? ''}</td>`).join('')}</tr>`
+      ).join('');
+    });
+
+    // ============================================================
+    // 11. PDF A MP3 (GRATIS: Piper TTS en el navegador + lamejs)
+    // ============================================================
+    let mp3IsPaused = false;
+
+    function updateMp3WordCount() {
+      const txt = ($('mp3TextPreview')?.value || '').trim();
+      const n = txt ? txt.split(/\s+/).length : 0;
+      if ($('mp3WordCount')) $('mp3WordCount').textContent = `${n} palabra${n === 1 ? '' : 's'}`;
+    }
+
+    async function extractPdfTextForMp3(file) {
+      if (typeof pdfjsLib === 'undefined') throw new Error('pdf.js no disponible');
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      let out = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        out += content.items.map((it) => it.str).join(' ') + '\n\n';
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', (i / pdf.numPages) * 90, `Extrayendo texto (${i}/${pdf.numPages})...`);
+      }
+      return out.trim();
+    }
+
+    setupDropZone('mp3DropZone', 'mp3Pdf', async (files) => {
+      const file = files[0];
+      if (!file) return;
+      mp3File = file;
+      $('mp3FileInfo').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+          const text = await extractPdfTextForMp3(file);
+          $('mp3TextPreview').value = text;
+          setToolProgress('progMp3', 'pctMp3', 'statusMp3', 100, `Texto extraído (${text.split(/\s+/).filter(Boolean).length} palabras)`);
+        } else {
+          $('mp3TextPreview').value = await file.text();
+          setToolProgress('progMp3', 'pctMp3', 'statusMp3', 100, 'Texto cargado');
+        }
+        updateMp3WordCount();
+      } catch (e) {
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, `Error: ${e.message}`);
+      }
+    });
+
+    $('mp3TextPreview')?.addEventListener('input', updateMp3WordCount);
+    $('mp3RateRange')?.addEventListener('input', (e) => { if ($('mp3RateVal')) $('mp3RateVal').textContent = `${parseFloat(e.target.value).toFixed(1)}x`; });
+    $('mp3PitchRange')?.addEventListener('input', (e) => { if ($('mp3PitchVal')) $('mp3PitchVal').textContent = parseFloat(e.target.value).toFixed(1); });
+
+    $('btnMp3Play')?.addEventListener('click', () => {
+      const text = ($('mp3TextPreview')?.value || '').trim();
+      if (!text) { $('statusMp3').textContent = 'Añade texto o un PDF primero.'; return; }
+      if (!('speechSynthesis' in window)) { $('statusMp3').textContent = 'Tu navegador no soporta síntesis de voz.'; return; }
+
+      if (mp3IsPaused && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        mp3IsPaused = false;
+        $('statusMp3').textContent = 'Reproduciendo...';
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const chunks = splitTextIntoChunks(text, 220);
+      const voices = window.speechSynthesis.getVoices();
+      const esVoice = voices.find((v) => v.lang.startsWith('es') && /mónica|monica|lucía|lucia|helena|female|mujer/i.test(v.name))
+                   || voices.find((v) => v.lang.startsWith('es'));
+
+      let idx = 0;
+      function speakNext() {
+        if (idx >= chunks.length) {
+          $('statusMp3').textContent = 'Reproducción finalizada';
+          mp3IsPaused = false;
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(chunks[idx]);
+        u.lang = 'es-ES';
+        u.rate = parseFloat($('mp3RateRange')?.value || '1');
+        u.pitch = parseFloat($('mp3PitchRange')?.value || '1');
+        if (esVoice) u.voice = esVoice;
+        u.onend = () => { idx++; speakNext(); };
+        u.onerror = () => { mp3IsPaused = false; };
+        window.speechSynthesis.speak(u);
+      }
+
+      speakNext();
+      $('statusMp3').textContent = esVoice ? `Reproduciendo con ${esVoice.name}...` : 'Reproduciendo...';
+    });
+
+    $('btnMp3Pause')?.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking) {
+        if (mp3IsPaused) { window.speechSynthesis.resume(); mp3IsPaused = false; $('statusMp3').textContent = 'Reproduciendo...'; }
+        else { window.speechSynthesis.pause(); mp3IsPaused = true; $('statusMp3').textContent = 'Pausado'; }
+      }
+    });
+
+    $('btnMp3Stop')?.addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      mp3IsPaused = false;
+      $('statusMp3').textContent = 'Detenido';
+    });
+
+    function splitTextIntoChunks(text, maxLen = 180) {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let current = '';
+
+      for (const s of sentences) {
+        if ((current + ' ' + s).trim().length <= maxLen) {
+          current = (current + ' ' + s).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (s.length <= maxLen) {
+            current = s.trim();
+          } else {
+            const words = s.trim().split(' ');
+            current = '';
+            for (const w of words) {
+              if ((current + ' ' + w).trim().length <= maxLen) {
+                current = (current + ' ' + w).trim();
+              } else {
+                if (current) chunks.push(current);
+                current = w;
+              }
+            }
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    // Piper mantiene una sesión interna con la PRIMERA voz usada y la reutiliza aunque cambies de voz.
+    // Solución: una instancia independiente del módulo por cada voz (URL distinta = módulo nuevo).
+    const piperModules = new Map();
+    async function getPiperModule(voiceId) {
+      if (!piperModules.has(voiceId)) {
+        const url = `https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.4/+esm?voice=${encodeURIComponent(voiceId)}`;
+        piperModules.set(voiceId, await import(url));
+      }
+      return piperModules.get(voiceId);
+    }
+
+    // Generación de MP3 con Piper TTS (WASM) en el navegador: gratis y sin servidores
+    async function generateMp3Blob(text, voiceId) {
+      const tts = await getPiperModule(voiceId);
+
+      // 1) Descargar el modelo de voz (solo la primera vez; queda en caché del navegador)
+      setToolProgress('progMp3', 'pctMp3', 'statusMp3', 5, `Preparando voz ${voiceId} (solo se descarga la primera vez)...`);
+      await tts.download(voiceId, (p) => {
+        if (p && p.total) {
+          setToolProgress('progMp3', 'pctMp3', 'statusMp3', 5 + (p.loaded / p.total) * 15,
+            `Descargando voz... ${Math.round((p.loaded / p.total) * 100)} %`);
+        }
+      });
+
+      // 2) Sintetizar por fragmentos
+      const chunks = splitTextIntoChunks(text, 300);
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const pcmParts = [];
+      let sampleRate = 22050;
+
+      for (let i = 0; i < chunks.length; i++) {
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 20 + (i / chunks.length) * 68,
+          `Sintetizando fragmento ${i + 1} de ${chunks.length}...`);
+        const wavBlob = await tts.predict({ text: chunks[i], voiceId });
+        const decoded = await audioCtx.decodeAudioData(await wavBlob.arrayBuffer());
+        sampleRate = decoded.sampleRate;
+        pcmParts.push(decoded.getChannelData(0).slice());
+      }
+      audioCtx.close();
+
+      // 3) Codificar a MP3 con lamejs
+      setToolProgress('progMp3', 'pctMp3', 'statusMp3', 90, 'Codificando MP3...');
+      const total = pcmParts.reduce((n, a) => n + a.length, 0);
+      const int16 = new Int16Array(total);
+      let off = 0;
+      for (const part of pcmParts) {
+        for (let i = 0; i < part.length; i++) {
+          const s = Math.max(-1, Math.min(1, part[i]));
+          int16[off++] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+      }
+      const encoder = new lamejs.Mp3Encoder(1, sampleRate, 96);
+      const mp3Data = [];
+      const block = 1152;
+      for (let i = 0; i < int16.length; i += block) {
+        const buf = encoder.encodeBuffer(int16.subarray(i, i + block));
+        if (buf.length) mp3Data.push(new Uint8Array(buf));
+      }
+      const end = encoder.flush();
+      if (end.length) mp3Data.push(new Uint8Array(end));
+      return new Blob(mp3Data, { type: 'audio/mpeg' });
+    }
+
+    async function exportarMp3(mode) {
+      const text = ($('mp3TextPreview')?.value || '').trim();
+      if (!text) { setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, 'Añade texto o un PDF primero.'); return; }
+      const voiceId = $('mp3VoiceSelect')?.value || 'es_ES-davefx-medium';
+
+      try {
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 10, 'Iniciando generación de audio MP3...');
+        const blob = await generateMp3Blob(text, voiceId);
+        const baseName = mp3File ? mp3File.name.replace(/\.[^.]+$/, '') : `audio_${voiceId}`;
+        const fname = `${baseName}_${voiceId}.mp3`;
+        await shareOrDownload(blob, fname, mode, 'statusMp3');
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 100, `MP3 listo: ${fname}`);
+      } catch (e) {
+        console.error(e);
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, `Error: ${e.message}`);
+      }
+    }
+
+    $('btnMp3Sample')?.addEventListener('click', async () => {
+      const voiceId = $('mp3VoiceSelect')?.value;
+      try {
+        const blob = await generateMp3Blob('Hola, esta es la voz que has seleccionado. Así sonará tu documento.', voiceId);
+        const audio = new Audio(URL.createObjectURL(blob));
+        await audio.play();
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 100, `Muestra con la voz: ${voiceId}`);
+      } catch (e) {
+        console.error(e);
+        setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, `Error: ${e.message}`);
+      }
+    });
+
+    $('btnMp3_dl')?.addEventListener('click', () => exportarMp3('dl'));
+    $('btnMp3_wa')?.addEventListener('click', () => exportarMp3('wa'));
+    $('btnMp3_em')?.addEventListener('click', () => exportarMp3('em'));
+
+    $('mp3DemoTextBtn')?.addEventListener('click', () => {
+      $('mp3TextPreview').value = 'Hola, esto es una prueba de lectura de voz natural generada por ServiPDF Pro. Puedes elegir entre diferentes voces en español y descargar el audio completo en formato MP3.';
+      updateMp3WordCount();
+    });
+
+    $('clearMp3Btn')?.addEventListener('click', () => {
+      mp3File = null;
+      if ($('mp3TextPreview')) $('mp3TextPreview').value = '';
+      if ($('mp3FileInfo')) $('mp3FileInfo').textContent = 'Ningún archivo seleccionado';
+      if ($('mp3Pdf')) $('mp3Pdf').value = '';
+      updateMp3WordCount();
+      setToolProgress('progMp3', 'pctMp3', 'statusMp3', 0, 'Listo');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      mp3IsPaused = false;
+    });
+
+    // ============================================================
+    // INICIALIZACIÓN
+    // ============================================================
+    // ============================================================
+    // 10. DASHBOARD DE EJEMPLO (SVG puro, sin librerías)
+    // ============================================================
+    function renderDashExample() {
+      const box = $('dashExample');
+      if (!box) return;
+      const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      const ring = (pct, color) => {
+        const r = 45, c = 2 * Math.PI * r;
+        return `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#334155" stroke-width="9"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * pct / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">${pct}%</text></svg>`;
+      };
+      const spark = (vals, color) => {
+        const w = 100, h = 34, mn = Math.min(...vals), mx = Math.max(...vals);
+        const pts = vals.map((v, i) => `${(i * w / (vals.length - 1)).toFixed(1)},${(h - 4 - (v - mn) / ((mx - mn) || 1) * (h - 8)).toFixed(1)}`).join(' ');
+        return `<svg width="100" height="34" viewBox="0 0 100 34"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      };
+      const kpi = (title, value, badge, color, vals) => `
+        <div class="dx-card"><div class="dx-row"><span class="dx-sub">${title}</span></div>
+        <div class="dx-row"><div class="dx-kv">${value}</div>${spark(vals, color)}</div>
+        <span class="dx-badge">${badge}</span></div>`;
+
+      // Gráfico de líneas (cifra de negocio vs resultado neto)
+      const years = ['2023', '2024', '2025'];
+      const rev = [873000, 1064000, 1340803], net = [52000, 95000, 80448];
+      const X = [80, 300, 520], Y = (v) => 250 - v / 1542000 * 215;
+      const revPts = rev.map((v, i) => `${X[i]},${Y(v).toFixed(1)}`);
+      const netPts = net.map((v, i) => `${X[i]},${Y(v).toFixed(1)}`);
+      const line = `
+        <svg viewBox="0 0 600 310" width="100%" role="img" aria-label="Evolución de cifra de negocio y resultado neto">
+          <defs><linearGradient id="dxArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".05"/></linearGradient></defs>
+          ${[0, 771000, 1542000].map(v => `<line x1="60" x2="580" y1="${Y(v)}" y2="${Y(v)}" stroke="#475569" stroke-dasharray="4 5"/><text x="52" y="${Y(v) + 4}" text-anchor="end" fill="#94a3b8" font-size="12">${Math.round(v / 1000)}k</text>`).join('')}
+          <polygon points="${X[0]},${Y(0)} ${revPts.join(' ')} ${X[2]},${Y(0)}" fill="url(#dxArea)"/>
+          <polyline points="${revPts.join(' ')}" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+          <polyline points="${netPts.join(' ')}" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="7 5"/>
+          ${rev.map((v, i) => `<circle cx="${X[i]}" cy="${Y(v)}" r="6" fill="#22d3ee" stroke="#0f172a" stroke-width="2.5"/><text x="${X[i]}" y="${Y(v) - 14}" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">${Math.round(v / 1000)}k €</text>`).join('')}
+          ${net.map((v, i) => `<circle cx="${X[i]}" cy="${Y(v)}" r="5" fill="#34d399" stroke="#0f172a" stroke-width="2.5"/>`).join('')}
+          ${years.map((y, i) => `<text x="${X[i]}" y="285" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">${y}</text>`).join('')}
+        </svg>
+        <div class="dx-legend"><span><i style="background:#22d3ee"></i>Cifra de Negocio</span><span><i style="background:#34d399"></i>Resultado Neto</span></div>`;
+
+      // Gráfico de barras (balance)
+      const bal = [[640000, 280000, 360000], [860000, 390000, 470000], [1059000, 498000, 561000]];
+      const colors = ['#3b82f6', '#34d399', '#f59e0b'];
+      const BY = (v) => 250 - v / 1218000 * 215, centers = [150, 330, 510], bw = 32;
+      const bars = `
+        <svg viewBox="0 0 600 310" width="100%" role="img" aria-label="Estructura patrimonial">
+          ${[0, 609000, 1218000].map(v => `<line x1="60" x2="580" y1="${BY(v)}" y2="${BY(v)}" stroke="#475569" stroke-dasharray="4 5"/><text x="52" y="${BY(v) + 4}" text-anchor="end" fill="#94a3b8" font-size="12">${Math.round(v / 1000)}k</text>`).join('')}
+          ${bal.map((g, gi) => g.map((v, bi) => `<rect x="${centers[gi] + (bi - 1) * (bw + 6) - bw / 2}" y="${BY(v)}" width="${bw}" height="${250 - BY(v)}" rx="7" fill="${colors[bi]}"/>`).join('')).join('')}
+          ${years.map((y, i) => `<text x="${centers[i]}" y="285" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">${y}</text>`).join('')}
+        </svg>
+        <div class="dx-legend"><span><i style="background:#3b82f6"></i>Activo Total</span><span><i style="background:#34d399"></i>Fondos Propios</span><span><i style="background:#f59e0b"></i>Deuda Total</span></div>`;
+
+      box.innerHTML = `
+        <div class="dx-top">
+          <div class="dx-card dx-hero">
+            <div class="dx-row"><span class="dx-pill">EJERCICIO 2025 · B00000000</span><span class="dx-pill">▲ 26,1% YoY</span></div>
+            <div class="dx-sub" style="color:#e0e7ff;margin-top:18px">Facturación anual (Empresa Ejemplo Demo, S.L.)</div>
+            <div class="dx-big">${eur(1340803.5)}</div>
+            <div class="dx-mini">
+              <div><small>Resultado Neto</small><b>${eur(80448.21)}</b></div>
+              <div><small>EBITDA</small><b>${eur(187712.49)}</b></div>
+              <div><small>Tesorería</small><b>${eur(120672.32)}</b></div>
+            </div>
+          </div>
+          <div class="dx-card dx-ring">${ring(47, '#38bdf8')}<b>Autonomía</b><span>FF.PP. / Activo</span></div>
+          <div class="dx-card dx-ring">${ring(51, '#34d399')}<b>Margen Bruto</b><span>Sobre ventas</span></div>
+          <div class="dx-card dx-ring">${ring(93, '#a78bfa')}<b>Cobertura CP</b><span>Liquidez: 1.86x</span></div>
+        </div>
+        <div class="dx-kpis">
+          ${kpi('Cifra de negocio (2025)', eur(1340803.5), '+26,1% vs 2024', '#34d399', [873, 1064, 1341])}
+          ${kpi('Resultado neto (2025)', eur(80448.21), 'Margen neto: 6,0%', '#34d399', [52, 95, 80])}
+          ${kpi('EBITDA estimado (2025)', eur(187712.49), 'Margen EBITDA: 14,0%', '#34d399', [120, 160, 188])}
+          ${kpi('Autonomía financiera', '47,0%', 'FF.PP.: ' + eur(497840.35), '#34d399', [40, 45, 47])}
+        </div>
+        <div class="dx-charts">
+          <div class="dx-card"><div class="dx-row"><span class="dx-h">Evolución Cifra de Negocio vs. Resultado Neto</span><span class="dx-tag">Tendencia</span></div>${line}</div>
+          <div class="dx-card"><div class="dx-row"><span class="dx-h">Estructura Patrimonial (Activo · FF.PP. · Deuda)</span><span class="dx-tag">Balance</span></div>${bars}</div>
+        </div>`;
+    }
+
+    // ============================================================
+    // 13. UNIR FICHEROS MP3 (concatenación sin recodificar)
+    // ============================================================
+    let mp3mItems = [];
+    const fmtDur = (s) => (isFinite(s) && s > 0) ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '—';
+
+    function getAudioDuration(file) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file), a = new Audio();
+        const done = (d) => { URL.revokeObjectURL(url); resolve(d); };
+        a.preload = 'metadata';
+        a.onloadedmetadata = () => done(a.duration);
+        a.onerror = () => done(NaN);
+        a.src = url;
+      });
+    }
+
+    function renderMp3m() {
+      const list = $('mp3mList');
+      $('mp3mCounter').textContent = `${mp3mItems.length} archivo${mp3mItems.length === 1 ? '' : 's'} en cola`;
+      $('mp3mBadge').textContent = mp3mItems.length ? `${mp3mItems.length} listo${mp3mItems.length === 1 ? '' : 's'}` : 'Sin archivos';
+      if (!mp3mItems.length) {
+        list.innerHTML = '<div class="flex flex-col items-center justify-center py-8 text-center text-on-blue-glass/80"><span class="material-symbols-outlined text-headline-lg mb-1 opacity-75">library_music</span><p class="font-body text-body-md">Lista vacía. Añade ficheros MP3 para unirlos.</p></div>';
+        return;
+      }
+      list.innerHTML = '';
+      mp3mItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant/70 p-gutter-sm';
+        row.innerHTML = `
+          <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container">#${idx + 1}</span>
+          <span class="material-symbols-outlined text-light-primary">audio_file</span>
+          <div class="min-w-0 flex-1"><p class="font-label text-label-lg text-light-on-surface truncate" title="${it.name}">${it.name}</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant">${(it.file.size / 1048576).toFixed(2)} MB · ${fmtDur(it.dur)}</p></div>
+          <button type="button" data-act="up" class="w-8 h-8 rounded-full bg-light-surface-container hover:bg-light-surface-container-high flex items-center justify-center" aria-label="Subir"><span class="material-symbols-outlined text-body-md">arrow_upward</span></button>
+          <button type="button" data-act="down" class="w-8 h-8 rounded-full bg-light-surface-container hover:bg-light-surface-container-high flex items-center justify-center" aria-label="Bajar"><span class="material-symbols-outlined text-body-md">arrow_downward</span></button>
+          <button type="button" data-act="play" class="w-8 h-8 rounded-full bg-tab-mp3 text-on-tab-mp3 flex items-center justify-center" aria-label="Escuchar"><span class="material-symbols-outlined text-body-md">play_arrow</span></button>
+          <button type="button" data-act="rm" class="w-8 h-8 rounded-full bg-light-surface-container hover:bg-light-error-container flex items-center justify-center" aria-label="Quitar"><span class="material-symbols-outlined text-body-md">close</span></button>`;
+        row.querySelector('[data-act="up"]').addEventListener('click', () => { if (idx > 0) { [mp3mItems[idx - 1], mp3mItems[idx]] = [mp3mItems[idx], mp3mItems[idx - 1]]; renderMp3m(); } });
+        row.querySelector('[data-act="down"]').addEventListener('click', () => { if (idx < mp3mItems.length - 1) { [mp3mItems[idx + 1], mp3mItems[idx]] = [mp3mItems[idx], mp3mItems[idx + 1]]; renderMp3m(); } });
+        row.querySelector('[data-act="rm"]').addEventListener('click', () => { mp3mItems.splice(idx, 1); renderMp3m(); });
+        row.querySelector('[data-act="play"]').addEventListener('click', () => {
+          if (window.__mp3mAudio) { window.__mp3mAudio.pause(); }
+          const url = URL.createObjectURL(it.file);
+          window.__mp3mAudio = new Audio(url);
+          window.__mp3mAudio.play().catch(() => {});
+        });
+        list.appendChild(row);
+      });
+    }
+
+    async function addMp3mFiles(fileList) {
+      const files = Array.from(fileList).filter((f) => /\.mp3$/i.test(f.name) || f.type === 'audio/mpeg');
+      if (!files.length) { setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 0, 'Solo se admiten ficheros .mp3'); return; }
+      for (const f of files) {
+        const it = { id: Date.now() + Math.random(), name: f.name, file: f, dur: NaN };
+        mp3mItems.push(it);
+        getAudioDuration(f).then((d) => { it.dur = d; renderMp3m(); });
+      }
+      renderMp3m();
+      setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 0, 'Listo para unir');
+    }
+
+    // Longitud de un frame MP3 (Layer III) para detectar y quitar la cabecera Xing/Info
+    function mp3FrameLen(u, i) {
+      const b1 = u[i + 1], b2 = u[i + 2];
+      const ver = (b1 >> 3) & 3, layer = (b1 >> 1) & 3;
+      if (ver === 1 || layer !== 1) return 0;
+      const mpeg1 = ver === 3;
+      const bi = (b2 >> 4) & 15, si = (b2 >> 2) & 3, pad = (b2 >> 1) & 1;
+      if (bi === 0 || bi === 15 || si === 3) return 0;
+      const br = (mpeg1 ? [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320] : [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160])[bi] * 1000;
+      const sr = [44100, 48000, 32000][si] / (mpeg1 ? 1 : (ver === 2 ? 2 : 4));
+      return Math.floor((mpeg1 ? 144 : 72) * br / sr) + pad;
+    }
+
+    // Devuelve {tags, body}: etiquetas ID3v2 iniciales (solo se conservan en el 1.er fichero) y audio puro
+    function mp3Parts(u8) {
+      let start = 0, end = u8.length;
+      if (u8[0] === 0x49 && u8[1] === 0x44 && u8[2] === 0x33) {
+        const sz = ((u8[6] & 127) << 21) | ((u8[7] & 127) << 14) | ((u8[8] & 127) << 7) | (u8[9] & 127);
+        start = 10 + sz + ((u8[5] & 0x10) ? 10 : 0);
+      }
+      const tags = u8.subarray(0, start);
+      if (end - 128 > start && u8[end - 128] === 0x54 && u8[end - 127] === 0x41 && u8[end - 126] === 0x47) end -= 128; // ID3v1
+      let i = start;
+      while (i < end - 4 && !(u8[i] === 0xFF && (u8[i + 1] & 0xE0) === 0xE0)) i++;
+      const len = mp3FrameLen(u8, i);
+      if (len) {
+        const head = String.fromCharCode(...u8.subarray(i + 4, i + 44));
+        if (head.includes('Xing') || head.includes('Info')) i += len; // saltar frame de cabecera VBR
+      }
+      return { tags, body: u8.subarray(i, end) };
+    }
+
+    async function runMp3Merge(mode) {
+      if (mp3mItems.length < 2) { setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 0, 'Añade al menos 2 ficheros MP3.'); return; }
+      try {
+        const parts = [];
+        for (let i = 0; i < mp3mItems.length; i++) {
+          setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', ((i + 1) / mp3mItems.length) * 90, `Procesando ${mp3mItems[i].name}...`);
+          const u8 = new Uint8Array(await mp3mItems[i].file.arrayBuffer());
+          const { tags, body } = mp3Parts(u8);
+          if (i === 0 && tags.length) parts.push(tags);
+          parts.push(body);
+        }
+        const blob = new Blob(parts, { type: 'audio/mpeg' });
+        await shareOrDownload(blob, 'MP3_UNIDO.mp3', mode, 'statusMp3m');
+        setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 100, `MP3 unido: ${mp3mItems.length} ficheros (${(blob.size / 1048576).toFixed(2)} MB)`);
+      } catch (e) {
+        console.error(e);
+        setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 0, `Error: ${e.message}`);
+      }
+    }
+
+    setupDropZone('mp3mDrop', 'mp3mInput', (files) => { addMp3mFiles(files); $('mp3mInput').value = ''; });
+    $('mp3mSort')?.addEventListener('click', () => { mp3mItems.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true })); renderMp3m(); });
+    $('mp3mReverse')?.addEventListener('click', () => { mp3mItems.reverse(); renderMp3m(); });
+    $('mp3mClear')?.addEventListener('click', () => { mp3mItems = []; if (window.__mp3mAudio) window.__mp3mAudio.pause(); renderMp3m(); setToolProgress('progMp3m', 'pctMp3m', 'statusMp3m', 0, 'Añade archivos para unir'); });
+    $('btnMp3m_dl')?.addEventListener('click', () => runMp3Merge('dl'));
+    $('btnMp3m_wa')?.addEventListener('click', () => runMp3Merge('wa'));
+    $('btnMp3m_em')?.addEventListener('click', () => runMp3Merge('em'));
+
+    renderDashExample();
+    renderMp3m();
+
+    window.addEventListener('pagehide', clearAllUploadedFiles);
+    clearAllUploadedFiles();
+    showPortada(true);
+  </script>
+</body>
+</html>
